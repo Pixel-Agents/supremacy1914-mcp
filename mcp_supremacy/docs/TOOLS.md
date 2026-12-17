@@ -98,8 +98,41 @@ Spy agents / intel.
 | `canDeploy` | obtained ∧ ¬deployed ∧ ¬cooldown ∧ ¬locked ∧ dayReached |
 | `deployedOnMap` | Where heroes already sit |
 
+### `get_inventory`
+Inventar boosters/packs (ALLE / BOOSTER / ROHSTOFFE). Each item: `premiumId`, `name`, `amount`, `category`, `target`, `where`.
+
+| category | where to use |
+|---|---|
+| `morale_boost` | own province (`provinceIdOrName`) |
+| `army_boost` | own army (`armyId`) |
+| `construction_skip` / `production_skip` | own province with active build/recruit queue |
+| `resource_pack` | own province (credits grain/fish/coal/money/…) |
+
+### `use_premium_item`
+Apply one Inventar item (`UsePremiumAction`). Needs **`confirm`** + writes.
+- Morale / resource / skip: `{ premiumId, provinceIdOrName, confirm:true }`
+- Army %: `{ premiumId, armyId, confirm:true }`
+
+Heroes stay on `get_heroes` / `deploy_hero`. UI values scale with game speed (e.g. ×4).
+
 ### `get_stats`
-Clock, ranking, combat K/D, morale/VP style dumps.
+Clock, ranking (each row includes **points** + THIS-MAP `kills` / `deaths` / `kd`), self combat K/D, morale. `gameInfo.vpTarget` ≈ solo victory point threshold. Not website account level / XP / career win rate.
+
+### `get_ranking_rewards`
+**Rangliste & Belohnungen** panel data:
+- `myPoints` — Meine Punkte + rank
+- `victoryConditions` — solo / team point thresholds when known
+- `ranking[]` — players with `points` (VP)
+- `rewards` — Goldmark by rank (solo vs team) when UI/client exposes it (open the Belohnungen tab for DOM fallback)
+- `gameEnd` — end-of-game flag + day countdown / optional end label
+
+Not Hero Pass leveling — that is `get_operations`.
+
+### `get_players`
+All (or filtered) players: `rankingOrder`, THIS-MAP `kills`/`deaths`/`kd`, VP when a getter exists, fog-labeled province/army counts.
+
+### `get_account_profile`
+Probe Ultimate `userData` + `getPlayerProfile()` for website account level / XP / career wins. Often unavailable inside the map client — then assess skill via map ranking + combat K/D from `get_players` / `get_stats`.
 
 ---
 
@@ -180,6 +213,17 @@ Melee and bombard share this path (client decides by range).
 
 Must be in `get_heroes.deployable`. Own province, morale ≥ threshold, not under attack/mobilizing (client rules).
 
+### `use_premium_item`
+| Arg | Required |
+|---|---|
+| `premiumId` / `premiumIdOrName` / `name` | one of |
+| `provinceIdOrName` | morale / resource / skip items |
+| `armyId` | army boosts |
+| `amount` | optional (default 1) |
+| `confirm` | **true** |
+
+Call `get_inventory` first for ids and `where`.
+
 ---
 
 ## Write — economy
@@ -208,6 +252,21 @@ Must be in `get_heroes.deployable`. Own province, morale ≥ threshold, not unde
 
 ### `set_relation`
 `relation` int + player. Typical: `-2` war … `3` right of way … `6` shared intel … `7` military authority. **`confirm`.**
+
+### `get_coalition`
+Read current coalition (name, description, flag, members, applicants) or join eligibility / cooldown if none.
+
+### `create_coalition` / `modify_coalition`
+`name`, `description`, optional `flagBase64` (image). Create needs both name+description. **`confirm`.**
+
+### `leave_coalition` / `disband_coalition`
+Leave (member) or disband (leader). **`confirm`.**
+
+### `kick_coalition_member` / `promote_coalition_leader`
+Leader ops: kick member or transfer leadership (`playerIdOrName`). **`confirm`.**
+
+### `invite_to_coalition` / `accept_coalition_applicant` / `decline_coalition_applicant`
+Invite or process applicants. **`confirm`.**
 
 ### `create_trade_offer`
 `offer` / `ask` maps (resourceId→amount; `15`=province; `17`=relation), `confirm`.
@@ -280,5 +339,4 @@ Stored under `/data/history/{gameId}`. Autosnap every `S1914_HISTORY_MS` (defaul
 
 - Explicit merge (use move-to-same-tile)
 - Patrol helper
-- Coalition admin beyond messaging
 - `map_screenshot` (disabled; Xvfb capture hangs)  

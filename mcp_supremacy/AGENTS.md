@@ -20,6 +20,7 @@ Read also:
 6. Heroes: only deploy if `canDeploy: true` (includes **scenario day gate**). Check `get_heroes` → `deployable`.
 7. Sea units: destinations must be **water/coast**, never inland province capitals.
 8. If a tool fails with “map not ready”, call `ensure_ready` again and retry once.
+9. **Opponent skill:** use `get_players` / `get_stats` for THIS-MAP `rankingOrder` + combat `kills`/`deaths`/`kd`. Website account level, XP, and career win rate are usually **not** in the Ultimate client (`get_account_profile` will say so) — do not claim “expert/beginner” from missing account stats; infer from map combat + behavior instead.
 
 ---
 

@@ -22,7 +22,7 @@
   function rebind() {
     const el = document.getElementById("ifm");
     if (!el || !el.contentWindow || !el.contentWindow.hup) {
-      throw new Error("iframe#ifm hup not ready yet — wait for load");
+      throw new Error("iframe#ifm hup not ready yet ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â wait for load");
     }
     w = el.contentWindow;
     hup = w.hup;
@@ -46,7 +46,7 @@
 
   /**
    * List all joined maps (indexed). Uses website API getMyGames.
-   * Returns a Promise — use: await s1914.listGames()  or  s1914.listGames().then(console.table)
+   * Returns a Promise ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â use: await s1914.listGames()  or  s1914.listGames().then(console.table)
    */
   function listGames() {
     const userId = hup.config.userId || hup.config.userData.siteUserID;
@@ -249,10 +249,10 @@
   function dumpFinanceProvinces() {
     rebind();
     const gs = hup.gameState;
-    if (!gs) throw new Error("gameState missing — wait for map load");
+    if (!gs) throw new Error("gameState missing ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â wait for map load");
     const map = gs.getMapState && gs.getMapState();
     if (!map || typeof map.getPlayerProvinces !== "function") {
-      throw new Error("mapState not ready — retry get_finance_picture in a few seconds");
+      throw new Error("mapState not ready ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â retry get_finance_picture in a few seconds");
     }
     const self = hup.config.userData.playerID;
     const provs = map.getPlayerProvinces(self) || [];
@@ -360,12 +360,12 @@
 
   function mapMoveError(msg, onSea) {
     const s = String(msg || "");
-    if (/Bewegung zum Zielpunkt nicht m[oö]glich/i.test(s)) {
+    if (/Bewegung zum Zielpunkt nicht m[oÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¶]glich/i.test(s)) {
       return onSea
-        ? "move not possible — land destination for sea unit, or no water path (raw: " +
+        ? "move not possible ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â land destination for sea unit, or no water path (raw: " +
             s +
             ")"
-        : "move not possible — no land path to target (raw: " + s + ")";
+        : "move not possible ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â no land path to target (raw: " + s + ")";
     }
     return s || "invalid command";
   }
@@ -408,7 +408,7 @@
       throw new Error(
         "target too close to army (" +
           Math.round(dist) +
-          " map units) — bad coords or already there (raw " +
+          " map units) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â bad coords or already there (raw " +
           targetX +
           "," +
           targetY +
@@ -423,7 +423,7 @@
       );
       if (rawDist > 80) {
         throw new Error(
-          "move not possible — land destination for sea unit (raw " +
+          "move not possible ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â land destination for sea unit (raw " +
             Math.round(Number(targetX)) +
             "," +
             Math.round(Number(targetY)) +
@@ -492,10 +492,10 @@
       throw new Error(
         "move did not queue on army " +
           armyId +
-          (destName ? " → " + destName : "") +
+          (destName ? " ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ " + destName : "") +
           " (still " +
           cmdsAfter +
-          " cmds) — retry or move manually",
+          " cmds) ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â retry or move manually",
       );
     }
     if (!verified) {
@@ -512,7 +512,7 @@
               "," +
               Math.round(target.y) +
               ")"
-            : " — no targetPos on commands") +
+            : " ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â no targetPos on commands") +
           (onSea ? " [sea unit]" : ""),
       );
     }
@@ -690,7 +690,7 @@
     };
   }
 
-  /** Forced march on/off — sends immediately. Works for infantry and heroes. */
+  /** Forced march on/off ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â sends immediately. Works for infantry and heroes. */
   function setForcedMarch(armyId, enabled) {
     const army = hup.gameState.getArmyState().getArmy(armyId);
     if (!army) throw new Error("army not found");
@@ -708,8 +708,8 @@
   }
 
   /**
-   * Aggressiveness 1–5 (0 = default). Solo heroes often allow 1–5;
-   * infantry stacks typically 2–5. Must be selected for move to apply.
+   * Aggressiveness 1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ5 (0 = default). Solo heroes often allow 1ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ5;
+   * infantry stacks typically 2ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œ5. Must be selected for move to apply.
    */
   function setAggression(armyId, level) {
     const army = hup.gameState.getArmyState().getArmy(armyId);
@@ -967,6 +967,48 @@
     return dumpRelatedWith(match.playerId);
   }
 
+  /** In-game combat tally for one map player (not website account XP/winrate). */
+  function playerCombatStats(pss, playerId) {
+    if (!pss || playerId == null) {
+      return {
+        kills: null,
+        deaths: null,
+        kd: null,
+        provincesCaptured: null,
+        provincesLost: null,
+        confidence: "unknown",
+      };
+    }
+    try {
+      const kills = pss.getNumKills(playerId);
+      const deaths = pss.getNumDeaths(playerId);
+      const provincesCaptured = pss.getNumProvincesCaptured(playerId);
+      const provincesLost = pss.getNumProvincesLost(playerId);
+      const kd =
+        deaths > 0
+          ? Math.round((kills / deaths) * 100) / 100
+          : kills;
+      return {
+        kills: kills,
+        deaths: deaths,
+        kd: kd,
+        provincesCaptured: provincesCaptured,
+        provincesLost: provincesLost,
+        confidence: "confirmed",
+      };
+    } catch (e) {
+      return {
+        kills: null,
+        deaths: null,
+        kd: null,
+        provincesCaptured: null,
+        provincesLost: null,
+        confidence: "unknown",
+        error: e && e.message ? e.message : String(e),
+      };
+    }
+  }
+
   function dumpAllStats() {
     const gs = hup.gameState;
     const pid = hup.config.userData.playerID;
@@ -982,19 +1024,31 @@
     const ranking = gs
       .getPlayerState()
       .getPlayersArray()
-      .map((p) => ({
-        playerId: p.getPlayerID(),
-        name: p.getName && p.getName(),
-        nationName: p.getNationName && p.getNationName(),
-        rankingOrder: p.getRankingOrder && p.getRankingOrder(),
-        defeated: !!(p.isDefeated && p.isDefeated()),
-        coalition:
-          p.getCoalition &&
-          p.getCoalition() &&
-          (p.getCoalition().getName
-            ? p.getCoalition().getName()
-            : p.getCoalition()),
-      }))
+      .map((p) => {
+        const playerId = p.getPlayerID();
+        const combat = playerCombatStats(pss, playerId);
+        const pts = readPlayerRankingPoints(p);
+        return {
+          playerId: playerId,
+          name: p.getName && p.getName(),
+          nationName: p.getNationName && p.getNationName(),
+          rankingOrder: p.getRankingOrder && p.getRankingOrder(),
+          points: pts.points,
+          pointsVia: pts.via,
+          defeated: !!(p.isDefeated && p.isDefeated()),
+          coalition:
+            p.getCoalition &&
+            p.getCoalition() &&
+            (p.getCoalition().getName
+              ? p.getCoalition().getName()
+              : p.getCoalition()),
+          kills: combat.kills,
+          deaths: combat.deaths,
+          kd: combat.kd,
+          provincesCaptured: combat.provincesCaptured,
+          provincesLost: combat.provincesLost,
+        };
+      })
       .filter((p) => p.nationName)
       .sort((a, b) => (a.rankingOrder || 999) - (b.rankingOrder || 999));
 
@@ -1019,6 +1073,8 @@
         }
       : null;
 
+    const selfPts = ranking.find((r) => r.playerId === pid);
+
     return {
       gameInfo: {
         day: gi.getDayOfGame(),
@@ -1028,6 +1084,10 @@
         players: gi.getNumberOfPlayers(),
         vpTarget: gi.getVictoryPoints(),
         vpPercent: gi.getVictoryPercent(),
+        endOfGame: gi.getEndOfGame && gi.getEndOfGame(),
+        myPoints: selfPts && selfPts.points,
+        note:
+          "vpTarget is usually the solo victory point threshold. For full Belohnungen (Goldmark by rank, team threshold) use get_ranking_rewards.",
       },
       combat: {
         kills: pss.getNumKills(pid),
@@ -1151,7 +1211,7 @@
       histogram: hist,
       /** Live wars (not defeated/retired). */
       atWar,
-      /** Paper wars — defeated/retired still flagged at war in diplo. */
+      /** Paper wars ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â defeated/retired still flagged at war in diplo. */
       atWarDefeated: atWarAll.filter((r) => !atWar.some((a) => a.id === r.id)),
       atWarAll,
       rightOfWay: rows.filter((r) => r.relation === 3),
@@ -1306,7 +1366,7 @@
       siteUserID: ud.siteUserID,
       userAuth: includeSecrets
         ? ud.userAuth
-        : "[REDACTED — exportSession({secrets:true})]",
+        : "[REDACTED ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â exportSession({secrets:true})]",
       tstamp: includeSecrets ? String(ud.tstamp) : "[REDACTED]",
       rights: ud.rights,
       adminLevel: ud.adminLevel,
@@ -1354,7 +1414,7 @@
         })
         .catch(function (e) {
           throw new Error(
-            "connectCabinetBridge needs the token from npm run cabinet — " +
+            "connectCabinetBridge needs the token from npm run cabinet ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â " +
               (e && e.message ? e.message : e),
           );
         });
@@ -1392,7 +1452,7 @@
       try {
         rebind();
       } catch (e) {
-        throw new Error("game tab not ready — reload map and reconnect bridge");
+        throw new Error("game tab not ready ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â reload map and reconnect bridge");
       }
       const ud = hup.config.userData;
       try {
@@ -2143,7 +2203,7 @@
       catalogVia: catalogVia,
       catalogAttempts: upgrades.length ? [] : packed.attempts || [],
       note: packed.error
-        ? "construction catalog failed in Ultimate client — use built[] + finance picture; retry or construct by known upgradeId"
+        ? "construction catalog failed in Ultimate client ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â use built[] + finance picture; retry or construct by known upgradeId"
         : catalogVia === "contentItems"
           ? "Listed from the client content catalog. available means the previous tier is built and the morale requirement is met. dailyCosts null means upkeep was not exposed."
           : null,
@@ -2229,7 +2289,7 @@
           throw new Error(
             "upgrade name ambiguous (" +
               needle +
-              ") — use exact upgradeId from listProvinceUpgrades",
+              ") ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â use exact upgradeId from listProvinceUpgrades",
           );
         }
       }
@@ -2255,7 +2315,7 @@
           upgradeId +
           " not available at " +
           (p.getName ? p.getName() : pid) +
-          (hint ? " — available: " + hint : " — no upgrades listed"),
+          (hint ? " ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â available: " + hint : " ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â no upgrades listed"),
       );
     }
     const costs = upgradeCostsForItem(item, pid);
@@ -2274,7 +2334,7 @@
           return m.name + " need " + m.need + " have " + Math.round(m.have);
         })
         .join("; ");
-      throw new Error("not enough resources — " + detail);
+      throw new Error("not enough resources ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â " + detail);
     }
     hup.provinceController.constructBuilding([pid], upgrade, costs);
     return {
@@ -2423,7 +2483,7 @@
         name: res.getResourceName(id),
         price: res.getPriceFor && res.getPriceFor(id),
         inventory: entry && entry.getAmount && entry.getAmount(),
-        // client naming: buyOffers ≈ asks (you buy), sellOffers ≈ bids (you sell into)
+        // client naming: buyOffers ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€¹Ã¢â‚¬Â  asks (you buy), sellOffers ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€¹Ã¢â‚¬Â  bids (you sell into)
         asks: buys.filter((o) => !o.premium),
         bids: sells.filter((o) => !o.premium),
       };
@@ -2543,6 +2603,282 @@
     if (!p) throw new Error("player not found");
     const rel = typeof relation === "number" ? relation : Number(relation);
     return sendUserAction(new ChangeRelation([p.getPlayerID()], [rel]));
+  }
+
+  function allianceActionEnum() {
+    const req = webpackRequire();
+    return req(51759).F;
+  }
+
+  function inGameAllianceController() {
+    const c = hup.inGameAllianceController;
+    if (!c) throw new Error("inGameAllianceController missing");
+    return c;
+  }
+
+  function newInGameAllianceAction() {
+    const req = webpackRequire();
+    return new (req(12466).K)();
+  }
+
+  function runAllianceAction(action) {
+    if (typeof action.execute === "function") {
+      action.execute();
+      return {
+        ok: true,
+        cls: action["@c"],
+        allianceAction: action.allianceAction,
+        via: "execute",
+      };
+    }
+    return sendUserAction(action);
+  }
+
+  function dumpCoalition() {
+    rebind();
+    const c = inGameAllianceController();
+    const alliance =
+      (c.getCurrentPlayerAlliance && c.getCurrentPlayerAlliance()) ||
+      (c.getPlayerAlliance &&
+        c.getPlayerAlliance(hup.config.userData.playerID)) ||
+      null;
+    const stateAlliance =
+      hup.gameState.getInGameAllianceState &&
+      hup.gameState.getInGameAllianceState().getAlliance &&
+      hup.gameState.getInGameAllianceState().getAlliance();
+    const a = alliance || stateAlliance;
+    if (!a) {
+      return {
+        observedAt: new Date().toISOString(),
+        gameId: hup.config.userData.gameID,
+        inCoalition: false,
+        canEnter:
+          typeof c.canPlayerEnterCoalition === "function"
+            ? !!c.canPlayerEnterCoalition()
+            : null,
+        cooldownSecs:
+          typeof c.getTimeUntilCanEnterCoalitionInSecs === "function"
+            ? c.getTimeUntilCanEnterCoalitionInSecs()
+            : null,
+      };
+    }
+    let members = [];
+    try {
+      const raw =
+        (a.getMembers && a.getMembers()) ||
+        (a.getPlayerMap && a.getPlayerMap()) ||
+        [];
+      const list = Array.isArray(raw)
+        ? raw
+        : raw && typeof raw === "object"
+          ? Object.values(raw)
+          : [];
+      members = list.slice(0, 80).map(function (m) {
+        const pid =
+          (m.getPlayerID && m.getPlayerID()) ||
+          m.playerID ||
+          (m.getID && m.getID()) ||
+          null;
+        const profile = m.getProfile && m.getProfile();
+        return {
+          playerId: pid,
+          name:
+            (profile && profile.getName && profile.getName()) ||
+            (m.getName && m.getName()) ||
+            null,
+          nationName:
+            (profile && profile.getNationName && profile.getNationName()) ||
+            null,
+          isLeader:
+            !!(m.allianceLeader || (m.isLeader && m.isLeader())) ||
+            pid === (a.getLeaderID && a.getLeaderID()),
+        };
+      });
+    } catch (e) {
+      members = [];
+    }
+    let applicants = [];
+    try {
+      const apps = a.getApplicants && a.getApplicants();
+      applicants = (apps || []).slice(0, 40).map(function (x) {
+        return serializeProbeValue(x, 0);
+      });
+    } catch (e2) {
+      applicants = [];
+    }
+    return {
+      observedAt: new Date().toISOString(),
+      gameId: hup.config.userData.gameID,
+      inCoalition: true,
+      alliance: {
+        id: a.getID && a.getID(),
+        name: a.getName && a.getName(),
+        description: a.getDescription && a.getDescription(),
+        flag: a.getFlag && a.getFlag(),
+        leaderId: a.getLeaderID && a.getLeaderID(),
+        memberCount: a.getMemberCount && a.getMemberCount(),
+        provinceCount: a.getProvinceCount && a.getProvinceCount(),
+        score: a.getScore && a.getScore(),
+        members: members,
+        applicants: applicants,
+      },
+      selfIsLeader:
+        (a.getLeaderID && a.getLeaderID()) === hup.config.userData.playerID,
+    };
+  }
+
+  function createCoalition(name, description, flagBase64) {
+    const n = String(name || "").trim();
+    const d = String(description || "").trim();
+    if (!n || !d) throw new Error("name and description required");
+    const c = inGameAllianceController();
+    if (
+      typeof c.canPlayerEnterCoalition === "function" &&
+      !c.canPlayerEnterCoalition()
+    ) {
+      throw new Error(
+        "cannot enter coalition now (cooldown or already in one) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â check get_coalition",
+      );
+    }
+    const action = newInGameAllianceAction();
+    const F = allianceActionEnum();
+    action.allianceAction = F.ALLIANCE_CREATE;
+    action.setData(n, d, flagBase64 || null);
+    const sent = runAllianceAction(action);
+    return Object.assign({}, sent, {
+      name: n,
+      description: d,
+      hasFlag: !!flagBase64,
+      op: "create",
+    });
+  }
+
+  function modifyCoalition(name, description, flagBase64) {
+    const c = inGameAllianceController();
+    const alliance = c.getCurrentPlayerAlliance && c.getCurrentPlayerAlliance();
+    if (!alliance) throw new Error("not in a coalition");
+    const id = alliance.getID();
+    const n =
+      name != null ? String(name).trim() : alliance.getName && alliance.getName();
+    const d =
+      description != null
+        ? String(description).trim()
+        : (alliance.getDescription && alliance.getDescription()) || "";
+    if (!n || !d) throw new Error("name and description required");
+    c.modifyCoalition(id, n, d, flagBase64 != null ? flagBase64 : null);
+    return {
+      ok: true,
+      op: "modify",
+      allianceId: id,
+      name: n,
+      description: d,
+      hasFlag: flagBase64 != null,
+      via: "modifyCoalition",
+    };
+  }
+
+  function leaveCoalition() {
+    const c = inGameAllianceController();
+    const alliance = c.getCurrentPlayerAlliance && c.getCurrentPlayerAlliance();
+    if (!alliance) throw new Error("not in a coalition");
+    if (typeof alliance.leave === "function") {
+      alliance.leave();
+      return { ok: true, op: "leave", allianceId: alliance.getID(), via: "alliance.leave" };
+    }
+    const action = newInGameAllianceAction();
+    const F = allianceActionEnum();
+    action.allianceAction = F.PLAYER_LEAVES;
+    const sent = runAllianceAction(action);
+    return Object.assign({}, sent, { op: "leave", allianceId: alliance.getID() });
+  }
+
+  function disbandCoalition() {
+    const c = inGameAllianceController();
+    const alliance = c.getCurrentPlayerAlliance && c.getCurrentPlayerAlliance();
+    if (!alliance) throw new Error("not in a coalition");
+    const id = alliance.getID();
+    c.disbandCoalition(id);
+    return { ok: true, op: "disband", allianceId: id, via: "disbandCoalition" };
+  }
+
+  function kickCoalitionMember(playerIdOrName) {
+    const c = inGameAllianceController();
+    const alliance = c.getCurrentPlayerAlliance && c.getCurrentPlayerAlliance();
+    if (!alliance) throw new Error("not in a coalition");
+    const p = findPlayer(playerIdOrName);
+    if (!p) throw new Error("player not found");
+    const pid = p.getPlayerID();
+    c.kickPlayer(pid, alliance.getID());
+    return {
+      ok: true,
+      op: "kick",
+      allianceId: alliance.getID(),
+      playerId: pid,
+      via: "kickPlayer",
+    };
+  }
+
+  function promoteCoalitionLeader(playerIdOrName) {
+    const c = inGameAllianceController();
+    const alliance = c.getCurrentPlayerAlliance && c.getCurrentPlayerAlliance();
+    if (!alliance) throw new Error("not in a coalition");
+    const p = findPlayer(playerIdOrName);
+    if (!p) throw new Error("player not found");
+    const pid = p.getPlayerID();
+    c.changeLeaderTo(pid, alliance.getID());
+    return {
+      ok: true,
+      op: "promote_leader",
+      allianceId: alliance.getID(),
+      playerId: pid,
+      via: "changeLeaderTo",
+    };
+  }
+
+  function inviteToCoalition(playerIdOrName) {
+    const c = inGameAllianceController();
+    const p = findPlayer(playerIdOrName);
+    if (!p) throw new Error("player not found");
+    const pid = p.getPlayerID();
+    if (typeof c.inviteToCoalition !== "function") {
+      throw new Error("inviteToCoalition not available on controller");
+    }
+    c.inviteToCoalition(pid);
+    return { ok: true, op: "invite", playerId: pid, via: "inviteToCoalition" };
+  }
+
+  function acceptCoalitionApplicant(playerIdOrName) {
+    const c = inGameAllianceController();
+    const alliance = c.getCurrentPlayerAlliance && c.getCurrentPlayerAlliance();
+    if (!alliance) throw new Error("not in a coalition");
+    const p = findPlayer(playerIdOrName);
+    if (!p) throw new Error("player not found");
+    const pid = p.getPlayerID();
+    c.acceptApplication(pid, alliance.getID());
+    return {
+      ok: true,
+      op: "accept_applicant",
+      allianceId: alliance.getID(),
+      playerId: pid,
+      via: "acceptApplication",
+    };
+  }
+
+  function declineCoalitionApplicant(playerIdOrName) {
+    const c = inGameAllianceController();
+    const alliance = c.getCurrentPlayerAlliance && c.getCurrentPlayerAlliance();
+    if (!alliance) throw new Error("not in a coalition");
+    const p = findPlayer(playerIdOrName);
+    if (!p) throw new Error("player not found");
+    const pid = p.getPlayerID();
+    c.declineApplication(pid, alliance.getID());
+    return {
+      ok: true,
+      op: "decline_applicant",
+      allianceId: alliance.getID(),
+      playerId: pid,
+      via: "declineApplication",
+    };
   }
 
   function createTradeOffer(playerIdOrName, offerA, offerB, message) {
@@ -2729,7 +3065,7 @@
           dumpHeroes().deployedCount +
           "/" +
           dumpHeroes().maxDeployed +
-          ") — deploy may be rejected",
+          ") â€” deploy may be rejected",
       );
     }
     const p = findProvince(provinceIdOrName);
@@ -2743,6 +3079,598 @@
       itemId: hero.itemId,
       provinceId,
       province: p.getName && p.getName(),
+    });
+  }
+
+  function classifyInventoryItem(name, hint, meta) {
+    const blob = (
+      String(name || "") +
+      " " +
+      String(hint || "") +
+      " " +
+      String((meta && meta.icon) || "") +
+      " " +
+      String((meta && meta.type) || "")
+    ).toLowerCase();
+    if (/hero|held/i.test(blob)) return "hero";
+    if (/moral|heart|zufrieden|loyal/i.test(blob)) return "morale_boost";
+    if (/hitpoint|hp|leben|health|stÃ¤rke|staerke|kampfkraft|unit.*%|\+1%/i.test(blob))
+      return "army_boost";
+    if (/construction|bau|gebÃ¤ude|gebaeude|fortress.*skip|skip.*build/i.test(blob))
+      return "construction_skip";
+    if (/production|produktion|recruit|rekrut|helmet|helm|zeit|minute|stunde|hour/i.test(blob))
+      return "production_skip";
+    if (/grain|weizen|getreide|fish|fisch|coal|kohle|iron|eisen|oil|Ã¶l|oil|lumber|holz|money|geld|goldmark|resource|rohstoff/i.test(blob))
+      return "resource_pack";
+    if (/booster|boost|inventar|premium/i.test(blob)) return "booster";
+    return "other";
+  }
+
+  function inventoryTargetForCategory(category) {
+    if (category === "morale_boost" || category === "hero" || category === "resource_pack") {
+      return {
+        target: "province",
+        where: "Own province (pick via provinceIdOrName). Resource packs usually dump into that province's stock.",
+      };
+    }
+    if (category === "army_boost") {
+      return {
+        target: "army",
+        where: "Own army on the map (armyId from get_own_armies / get_military).",
+      };
+    }
+    if (category === "construction_skip" || category === "production_skip") {
+      return {
+        target: "province",
+        where:
+          "Own province that has an active build/recruit queue (list_province_upgrades / inspect_province). Speeds or skips that queue.",
+      };
+    }
+    return {
+      target: "unknown",
+      where: "Inspect item hint; try province first, else army.",
+    };
+  }
+
+  function readItemAmount(it) {
+    const tries = [
+      "getAmount",
+      "getCount",
+      "getQuantity",
+      "getNumOwned",
+      "getOwnedAmount",
+      "getStock",
+    ];
+    for (let i = 0; i < tries.length; i++) {
+      try {
+        if (typeof it[tries[i]] === "function") {
+          const v = it[tries[i]]();
+          if (typeof v === "number" && Number.isFinite(v)) return v;
+        }
+      } catch (e) {}
+    }
+    if (typeof it.amount === "number") return it.amount;
+    if (typeof it.count === "number") return it.count;
+    if (typeof it.quantity === "number") return it.quantity;
+    return null;
+  }
+
+  function readItemId(it) {
+    try {
+      if (typeof it.getItemID === "function") return it.getItemID();
+      if (typeof it.getPremiumID === "function") return it.getPremiumID();
+      if (typeof it.getID === "function") return it.getID();
+    } catch (e) {}
+    if (it.itemID != null) return it.itemID;
+    if (it.premiumID != null) return it.premiumID;
+    if (it.id != null) return it.id;
+    return null;
+  }
+
+  function readItemName(it, catalog) {
+    try {
+      if (typeof it.getName === "function") {
+        const n = it.getName();
+        if (n) return n;
+      }
+      if (typeof it.getTitle === "function") {
+        const t = it.getTitle();
+        if (t) return t;
+      }
+      if (typeof it.getContentsHR === "function") {
+        const c = it.getContentsHR();
+        if (c) return c;
+      }
+    } catch (e) {}
+    const id = readItemId(it);
+    if (id != null && catalog && catalog[id]) {
+      const ci = catalog[id];
+      return (
+        ci.name ||
+        ci.unitName ||
+        ci.title ||
+        (ci.getName && ci.getName()) ||
+        null
+      );
+    }
+    return it.name || it.title || null;
+  }
+
+  function readItemHint(it) {
+    const hints = [];
+    const methods = [
+      "getConsumptionFeedbackText",
+      "getContentsHR",
+      "getDescription",
+      "getTooltip",
+      "getUsageText",
+      "getInfoText",
+    ];
+    for (let i = 0; i < methods.length; i++) {
+      try {
+        if (typeof it[methods[i]] === "function") {
+          const v = it[methods[i]]();
+          if (v) hints.push(String(v));
+        }
+      } catch (e) {}
+    }
+    return hints.filter(Boolean).slice(0, 4);
+  }
+
+  /**
+   * Inventar (boosters / resource packs / speed-ups). Heroes stay in get_heroes.
+   */
+  function dumpInventoryProbe() {
+    rebind();
+    const out = { hupKeys: [], premiumState: null, contentSample: [], webpackHits: [] };
+    try {
+      out.hupKeys = Object.keys(hup).filter(function (k) {
+        return /inventar|inventory|premium|booster|item|shop|consum|offer|content/i.test(k);
+      }).slice(0, 40);
+    } catch (e) {}
+    try {
+      const ps = hup.gameState.getPremiumState && hup.gameState.getPremiumState();
+      if (ps) {
+        out.premiumState = {
+          methods: methodNames(ps).slice(0, 80),
+          sample: {},
+        };
+        const interesting = out.premiumState.methods.filter(function (n) {
+          return /item|own|amount|stock|invent|premium|boost|consum|offer|count/i.test(n);
+        });
+        for (let i = 0; i < interesting.length; i++) {
+          const n = interesting[i];
+          try {
+            if (typeof ps[n] !== "function") continue;
+            if (ps[n].length === 0) {
+              out.premiumState.sample[n] = serializeProbeValue(ps[n](), 0);
+            } else if (ps[n].length === 1) {
+              // try with a few ids
+              out.premiumState.sample[n + "(100)"] = serializeProbeValue(ps[n](100), 0);
+              out.premiumState.sample[n + "(self)"] = serializeProbeValue(ps[n](hup.config.userData.playerID), 0);
+            }
+          } catch (e2) {
+            out.premiumState.sample[n] = e2.message;
+          }
+        }
+      }
+    } catch (e3) {
+      out.premiumState = { error: e3.message };
+    }
+    // contentItems: inspect a few entries shape
+    try {
+      const cat = hup.contentItems || {};
+      const ids = Object.keys(cat).slice(0, 30);
+      for (let i = 0; i < ids.length; i++) {
+        const ci = cat[ids[i]];
+        const row = { id: ids[i], type: typeof ci, keys: [], methods: [] };
+        if (ci && typeof ci === "object") {
+          try { row.keys = Object.keys(ci).slice(0, 40); } catch (e) {}
+          try { row.methods = methodNames(ci).slice(0, 40); } catch (e) {}
+          row.name = serializeProbeValue(ci.name || ci.unitName || ci.title || (ci.getName && callZeroArg(ci, "getName").value), 0);
+          row.amountFields = {};
+          ["amount", "count", "quantity", "owned", "stock"].forEach(function (k) {
+            if (ci[k] != null) row.amountFields[k] = serializeProbeValue(ci[k], 0);
+          });
+          ["getAmount", "getCount", "getOwnedAmount", "getName", "getContentsHR", "getConsumptionFeedbackText", "isPremium", "getItemType"].forEach(function (m) {
+            const got = callZeroArg(ci, m);
+            if (!got.missing) row[m] = got.error || serializeProbeValue(got.value, 0);
+          });
+        }
+        out.contentSample.push(row);
+      }
+      out.contentItemCount = Object.keys(cat).length;
+    } catch (e4) {
+      out.contentError = e4.message;
+    }
+    // webpack scan inventory owned
+    try {
+      const req = webpackRequire();
+      const factories = req.m || {};
+      const ids = Object.keys(factories);
+      const needle = /getOwnedPremium|ownedPremium|InventoryItem|PremiumInventory|getPlayerPremium|moraleboost|constructionskip|productionskip|hitpointboost/i;
+      for (let i = 0; i < ids.length && out.webpackHits.length < 25; i++) {
+        const id = ids[i];
+        let src = "";
+        try { src = String(factories[id] || ""); } catch (e) { continue; }
+        if (!needle.test(src)) continue;
+        const names = src.match(/[A-Za-z]*(?:Inventory|Premium|Booster|Owned|moraleboost|constructionskip|productionskip|hitpointboost)[A-Za-z]*/g) || [];
+        out.webpackHits.push({
+          moduleId: id,
+          names: [...new Set(names)].slice(0, 20),
+          snips: [...src.matchAll(/getOwned[A-Za-z]+|ownedPremiumItems|playerPremium|Inventar/g)].slice(0, 10).map(function (m) {
+            return src.slice(Math.max(0, m.index - 40), m.index + 80).replace(/\s+/g, " ");
+          }),
+        });
+      }
+    } catch (e5) {
+      out.webpackError = e5.message;
+    }
+    // UI widgets
+    try {
+      const ui = hup.ui || {};
+      out.uiKeys = Object.keys(ui).filter(function (k) {
+        return /inventar|inventory|premium|booster|shop|item/i.test(k);
+      });
+      if (ui.premiumActionWidget) {
+        out.premiumActionWidget = {
+          methods: methodNames(ui.premiumActionWidget).slice(0, 50),
+          model: serializeProbeValue(ui.premiumActionWidget.model, 0),
+        };
+      }
+      if (ui.ShopController) {
+        out.shopController = {
+          methods: methodNames(ui.ShopController).slice(0, 50),
+        };
+      }
+    } catch (e6) {}
+    return out;
+  }
+
+  function dumpInventory(args) {
+    rebind();
+    args = args || {};
+    const includeHeroes = !!args.includeHeroes;
+    const categoryFilter = args.category ? String(args.category) : null;
+    const catalog = hup.contentItems || {};
+    const managers = [];
+    const managerCandidates = [
+      ["hup.inventoryManager", hup.inventoryManager],
+      ["hup.premiumInventory", hup.premiumInventory],
+      ["hup.premiumManager", hup.premiumManager],
+      ["hup.itemManager", hup.itemManager],
+      ["hup.shopManager", hup.shopManager],
+      ["hup.boosterManager", hup.boosterManager],
+    ];
+    try {
+      if (typeof hup.gameState.getInventoryState === "function") {
+        managerCandidates.push([
+          "gameState.getInventoryState",
+          hup.gameState.getInventoryState(),
+        ]);
+      }
+      if (typeof hup.gameState.getPremiumState === "function") {
+        managerCandidates.push([
+          "gameState.getPremiumState",
+          hup.gameState.getPremiumState(),
+        ]);
+      }
+    } catch (eSt) {}
+    // Discover more on hup
+    try {
+      for (const k in hup) {
+        if (!Object.prototype.hasOwnProperty.call(hup, k)) continue;
+        if (!/inventar|inventory|premium|booster|item|shop|consum/i.test(k)) continue;
+        managerCandidates.push(["hup." + k, hup[k]]);
+      }
+    } catch (eH) {}
+
+    const seenMgr = {};
+    for (let m = 0; m < managerCandidates.length; m++) {
+      const name = managerCandidates[m][0];
+      const mgr = managerCandidates[m][1];
+      if (!mgr || typeof mgr !== "object" || seenMgr[name]) continue;
+      seenMgr[name] = 1;
+      managers.push({
+        name: name,
+        methods: methodNames(mgr)
+          .filter(function (n) {
+            return /item|invent|premium|boost|own|amount|stock|consum|use/i.test(n);
+          })
+          .slice(0, 40),
+      });
+    }
+
+    function collectFromList(list, via) {
+      const out = [];
+      if (!list) return out;
+      const arr = Array.isArray(list)
+        ? list
+        : typeof list === "object"
+          ? Object.values(list)
+          : [];
+      for (let i = 0; i < arr.length; i++) {
+        const it = arr[i];
+        if (!it || typeof it !== "object") continue;
+        const id = readItemId(it);
+        const amount = readItemAmount(it);
+        if (amount != null && amount <= 0 && !includeHeroes) continue;
+        const name = readItemName(it, catalog);
+        const hints = readItemHint(it);
+        const category = classifyInventoryItem(name, hints.join(" "), {
+          icon: it.icon || it.iconKey,
+          type: it.type || it.itemType,
+        });
+        if (!includeHeroes && category === "hero") continue;
+        if (categoryFilter && category !== categoryFilter) continue;
+        const targeting = inventoryTargetForCategory(category);
+        out.push({
+          premiumId: id,
+          name: name,
+          amount: amount,
+          category: category,
+          target: targeting.target,
+          where: targeting.where,
+          hints: hints,
+          via: via,
+          isConsuming: !!(it.isConsuming && it.isConsuming()),
+        });
+      }
+      return out;
+    }
+
+    let items = [];
+    const sourcesTried = [];
+
+    // Common list getters on discovered managers
+    for (let mi = 0; mi < managers.length; mi++) {
+      const name = managers[mi].name;
+      const mgr = managerCandidates.find(function (x) {
+        return x[0] === name;
+      });
+      if (!mgr || !mgr[1]) continue;
+      const obj = mgr[1];
+      const listGetters = methodNames(obj).filter(function (n) {
+        return (
+          /^get/i.test(n) &&
+          /item|invent|premium|boost|owned|stock|content/i.test(n)
+        );
+      });
+      for (let g = 0; g < listGetters.length; g++) {
+        try {
+          const got = obj[listGetters[g]]();
+          const chunk = collectFromList(got, name + "." + listGetters[g]);
+          sourcesTried.push({
+            source: name + "." + listGetters[g],
+            count: chunk.length,
+          });
+          if (chunk.length) items = items.concat(chunk);
+        } catch (eG) {
+          sourcesTried.push({
+            source: name + "." + listGetters[g],
+            error: eG.message,
+          });
+        }
+      }
+    }
+
+    // contentItems with owned amount
+    try {
+      const ids = Object.keys(catalog);
+      const fromCatalog = [];
+      for (let i = 0; i < ids.length; i++) {
+        const ci = catalog[ids[i]];
+        if (!ci || typeof ci !== "object") continue;
+        let amount = null;
+        try {
+          if (typeof ci.getAmount === "function") amount = ci.getAmount();
+          else if (typeof ci.getOwnedAmount === "function") amount = ci.getOwnedAmount();
+          else if (typeof ci.amount === "number") amount = ci.amount;
+        } catch (eA) {}
+        // Some catalogs expose ownership via player premium state
+        if (amount == null) continue;
+        if (amount <= 0) continue;
+        const name =
+          ci.name ||
+          ci.unitName ||
+          ci.title ||
+          (ci.getName && ci.getName()) ||
+          String(ids[i]);
+        const hints = [];
+        try {
+          if (ci.getConsumptionFeedbackText)
+            hints.push(String(ci.getConsumptionFeedbackText()));
+          if (ci.getContentsHR) hints.push(String(ci.getContentsHR()));
+          if (ci.description) hints.push(String(ci.description));
+        } catch (eH2) {}
+        const category = classifyInventoryItem(name, hints.join(" "), ci);
+        if (!includeHeroes && category === "hero") continue;
+        if (categoryFilter && category !== categoryFilter) continue;
+        const targeting = inventoryTargetForCategory(category);
+        fromCatalog.push({
+          premiumId: Number(ids[i]) || ids[i],
+          name: name,
+          amount: amount,
+          category: category,
+          target: targeting.target,
+          where: targeting.where,
+          hints: hints.filter(Boolean).slice(0, 4),
+          via: "contentItems",
+        });
+      }
+      sourcesTried.push({ source: "contentItems", count: fromCatalog.length });
+      if (fromCatalog.length) items = items.concat(fromCatalog);
+    } catch (eCat) {
+      sourcesTried.push({ source: "contentItems", error: eCat.message });
+    }
+
+    // UI inventory model / DOM fallback
+    let dom = null;
+    try {
+      const ui = hup.ui || {};
+      for (const uk in ui) {
+        if (!/inventar|inventory|premium|booster|shop/i.test(uk)) continue;
+        const ctrl = ui[uk];
+        if (!ctrl) continue;
+        managers.push({
+          name: "ui." + uk,
+          methods: methodNames(ctrl)
+            .filter(function (n) {
+              return /item|model|invent|boost/i.test(n);
+            })
+            .slice(0, 30),
+        });
+        try {
+          if (ctrl.model) {
+            const chunk = collectFromList(
+              ctrl.model.items ||
+                ctrl.model.inventory ||
+                ctrl.model.boosters ||
+                ctrl.model,
+              "ui." + uk + ".model",
+            );
+            if (chunk.length) items = items.concat(chunk);
+          }
+        } catch (eUi) {}
+      }
+      const text = (document.body && document.body.innerText) || "";
+      if (/INVENTAR|BOOSTER|EINHEITEN|ROHSTOFFE/i.test(text)) {
+        dom = { open: true, note: "Inventar panel text visible" };
+      }
+    } catch (eDom) {}
+
+    // Dedupe by premiumId (keep highest amount / richest row)
+    const byId = {};
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      const key = String(it.premiumId);
+      if (!byId[key] || (it.amount || 0) > (byId[key].amount || 0)) byId[key] = it;
+    }
+    items = Object.keys(byId).map(function (k) {
+      return byId[k];
+    });
+    items.sort(function (a, b) {
+      return String(a.category).localeCompare(String(b.category)) ||
+        String(a.name || "").localeCompare(String(b.name || ""));
+    });
+
+    const byCategory = {};
+    for (let i = 0; i < items.length; i++) {
+      const c = items[i].category || "other";
+      byCategory[c] = (byCategory[c] || 0) + 1;
+    }
+
+    return {
+      observedAt: new Date().toISOString(),
+      gameId: hup.config.userData.gameID,
+      note:
+        "Inventar boosters/packs. Use use_premium_item with provinceIdOrName or armyId. Heroes: get_heroes / deploy_hero. Values scale with game speed (UI note).",
+      howToUse: {
+        morale_boost: "use_premium_item â†’ provinceIdOrName (own province, preferably low morale)",
+        army_boost: "use_premium_item â†’ armyId (own army)",
+        construction_skip: "use_premium_item â†’ provinceIdOrName with active building queue",
+        production_skip: "use_premium_item â†’ provinceIdOrName with active unit production",
+        resource_pack: "use_premium_item â†’ provinceIdOrName (credits resources to you)",
+      },
+      counts: { total: items.length, byCategory: byCategory },
+      items: items,
+      managers: managers.slice(0, 20),
+      sourcesTried: sourcesTried,
+      dom: dom,
+      tip:
+        items.length === 0
+          ? "Open Inventar panel in Ultimate, then call get_inventory again â€” or inventory manager was not found."
+          : undefined,
+    };
+  }
+
+  function findInventoryItem(premiumIdOrName) {
+    const snap = dumpInventory({ includeHeroes: true });
+    if (premiumIdOrName == null) return null;
+    if (typeof premiumIdOrName === "number" || /^\d+$/.test(String(premiumIdOrName))) {
+      const id = Number(premiumIdOrName);
+      return snap.items.find(function (x) {
+        return Number(x.premiumId) === id;
+      });
+    }
+    const needle = String(premiumIdOrName).toLowerCase();
+    return (
+      snap.items.find(function (x) {
+        return x.name && x.name.toLowerCase() === needle;
+      }) ||
+      snap.items.find(function (x) {
+        return x.name && x.name.toLowerCase().indexOf(needle) >= 0;
+      })
+    );
+  }
+
+  function usePremiumItem(args) {
+    args = args || {};
+    const item = findInventoryItem(
+      args.premiumId != null
+        ? args.premiumId
+        : args.premiumIdOrName != null
+          ? args.premiumIdOrName
+          : args.name,
+    );
+    if (!item) throw new Error("inventory item not found â€” call get_inventory");
+    if (item.amount != null && item.amount <= 0) {
+      throw new Error("item amount is 0");
+    }
+    const amount = args.amount != null ? Number(args.amount) : 1;
+    if (!Number.isFinite(amount) || amount <= 0) throw new Error("invalid amount");
+
+    const opts = { provinces: [], armies: [], researches: [] };
+    let where = null;
+    const target = args.target || item.target;
+
+    if (args.armyId != null || target === "army") {
+      const armyId = Number(args.armyId);
+      if (!Number.isFinite(armyId)) throw new Error("armyId required for army boosters");
+      opts.armies = [armyId];
+      where = { armyId: armyId };
+    } else if (args.researchId != null || target === "research") {
+      const researchId = Number(args.researchId);
+      if (!Number.isFinite(researchId)) throw new Error("researchId required");
+      opts.researches = [researchId];
+      where = { researchId: researchId };
+    } else {
+      const provRef =
+        args.provinceIdOrName != null
+          ? args.provinceIdOrName
+          : args.provinceId != null
+            ? args.provinceId
+            : null;
+      if (provRef == null) {
+        throw new Error(
+          "provinceIdOrName required for this item (target=" +
+            target +
+            "). " +
+            (item.where || ""),
+        );
+      }
+      const p = findProvince(provRef);
+      if (!p) throw new Error("province not found");
+      const provinceId = provinceIdOf(p);
+      opts.provinces = [provinceId];
+      where = {
+        provinceId: provinceId,
+        province: p.getName && p.getName(),
+      };
+    }
+
+    const req = webpackRequire();
+    const UsePremiumAction = req(172).z;
+    const action = new UsePremiumAction(item.premiumId, amount, opts);
+    return Object.assign(sendUserAction(action), {
+      op: "use_premium_item",
+      premiumId: item.premiumId,
+      name: item.name,
+      category: item.category,
+      amount: amount,
+      target: target,
+      where: where,
+      hint: item.where,
     });
   }
 
@@ -2761,7 +3689,7 @@
         currentDay,
         requestedDay: target,
         loadedDays: Object.keys(ns.days || {}).map(Number),
-        note: "day not loaded yet — call dumpNews(day) again after state update",
+        note: "day not loaded yet ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â call dumpNews(day) again after state update",
       };
     }
     const raw = (ns.getArticlesSorted && ns.getArticlesSorted(target)) || ns.getArticles(target) || [];
@@ -2855,7 +3783,7 @@
         fail(err);
         return;
       }
-      // Game client sometimes omits callbacks — treat quiet accept as ok.
+      // Game client sometimes omits callbacks ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â treat quiet accept as ok.
       setTimeout(function () {
         finish({
           ok: true,
@@ -3107,7 +4035,7 @@
       return p && p.capital ? p.capital : null;
     }
 
-    // Median own–own province spacing for border band.
+    // Median ownÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œown province spacing for border band.
     const ownDists = [];
     for (let i = 0; i < ownProvinces.length; i++) {
       for (let j = i + 1; j < ownProvinces.length; j++) {
@@ -3241,7 +4169,7 @@
       atWar: atWarIds.has(s.a.ownerId),
     }));
 
-    // Coarse fronts by facing playerId — only real neighbors; score by live war + contact.
+    // Coarse fronts by facing playerId ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â only real neighbors; score by live war + contact.
     const frontMap = {};
     for (const b of borders) {
       const key = String(b.facingPlayerId);
@@ -4407,7 +5335,7 @@
       pathPoints: pathPoints,
       etaSec: etaSec,
       etaNote: etaSec
-        ? "rough ETA from straight-line distance / client speed — not a confirmed route"
+        ? "rough ETA from straight-line distance / client speed ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â not a confirmed route"
         : "client did not expose speed; no ETA",
       diplomatic: owner ? relationNote(owner.playerId) : null,
       costs: null,
@@ -4834,7 +5762,7 @@
     args = args || {};
     const map = hup.gameState.getMapState();
     if (!map || typeof map.getPlayerProvinces !== "function") {
-      throw new Error("mapState not ready — retry ensure_ready");
+      throw new Error("mapState not ready ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â retry ensure_ready");
     }
     const self = hup.config.userData.playerID;
     const catalog = resourceCatalog();
@@ -5115,6 +6043,7 @@
     args = args || {};
     const players = hup.gameState.getPlayerState().getPlayersArray() || [];
     const self = hup.config.userData.playerID;
+    const pss = hup.gameState.getPlayerStatisticsState();
     const armyCountByOwner = {};
     const armies = hup.gameState.getArmyState().getArmiesArray() || [];
     for (let a = 0; a < armies.length; a++) {
@@ -5125,6 +6054,7 @@
     const rows = [];
     let vpFound = false;
     let vpGetter = null;
+    let combatFound = false;
     for (let i = 0; i < players.length; i++) {
       const p = players[i];
       const name = p.getName && p.getName();
@@ -5141,16 +6071,19 @@
         vpFound = true;
         vpGetter = vp.vpGetter;
       }
-      const isSelf = p.getPlayerID() === self;
+      const playerId = p.getPlayerID();
+      const combat = playerCombatStats(pss, playerId);
+      if (combat.confidence === "confirmed") combatFound = true;
+      const isSelf = playerId === self;
       let provinceCount = null;
       try {
-        const list = hup.gameState.getMapState().getPlayerProvinces(p.getPlayerID());
+        const list = hup.gameState.getMapState().getPlayerProvinces(playerId);
         provinceCount = list ? list.length : null;
       } catch (e) {
         provinceCount = null;
       }
       rows.push({
-        playerId: p.getPlayerID(),
+        playerId: playerId,
         name: name,
         nationName: nation,
         rankingOrder: p.getRankingOrder && p.getRankingOrder(),
@@ -5162,10 +6095,16 @@
         victoryPoints: vp.victoryPoints,
         vpGetter: vp.vpGetter,
         confidence: vp.confidence,
+        kills: combat.kills,
+        deaths: combat.deaths,
+        kd: combat.kd,
+        provincesCaptured: combat.provincesCaptured,
+        provincesLost: combat.provincesLost,
+        combatConfidence: combat.confidence,
         provinceCount: provinceCount,
         provinceCountConfidence:
           provinceCount == null ? "unknown" : isSelf ? "confirmed" : "fog",
-        visibleArmyCount: armyCountByOwner[p.getPlayerID()] || 0,
+        visibleArmyCount: armyCountByOwner[playerId] || 0,
         armyCountConfidence: isSelf ? "confirmed" : "fog",
         observedAt: new Date().toISOString(),
       });
@@ -5178,8 +6117,513 @@
     return {
       observedAt: new Date().toISOString(),
       gameId: hup.config.userData.gameID,
+      note:
+        "kills/deaths/kd are THIS MAP combat tallies from PlayerStatisticsState ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â not website account level, XP, or career win rate.",
       players: rows,
-      probe: { vpFound: vpFound, vpGetter: vpGetter },
+      probe: {
+        vpFound: vpFound,
+        vpGetter: vpGetter,
+        combatFound: combatFound,
+      },
+    };
+  }
+
+  function serializeProbeValue(v, depth) {
+    depth = depth || 0;
+    if (v == null) return v;
+    const t = typeof v;
+    if (t === "string" || t === "number" || t === "boolean") return v;
+    if (t === "function") return "[function]";
+    if (depth >= 2) return "[object]";
+    if (Array.isArray(v)) {
+      return v.slice(0, 20).map(function (x) {
+        return serializeProbeValue(x, depth + 1);
+      });
+    }
+    if (t === "object") {
+      const out = {};
+      let n = 0;
+      for (const k in v) {
+        if (!Object.prototype.hasOwnProperty.call(v, k)) continue;
+        if (n >= 30) break;
+        try {
+          const child = v[k];
+          if (typeof child === "function") continue;
+          out[k] = serializeProbeValue(child, depth + 1);
+          n++;
+        } catch (e) {}
+      }
+      return out;
+    }
+    return String(v);
+  }
+
+  /**
+   * Probe website/account-ish fields (level, XP, career wins).
+   * In-game Ultimate client often has none of these ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â report honestly.
+   */
+  /**
+   * Live RE helper: find coalition/alliance admin actions + current alliance shape.
+   * Read-only ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â does not create/leave/disband.
+   */
+  function probeAllianceAdmin(args) {
+    rebind();
+    args = args || {};
+    const gs = hup.gameState;
+    const allianceState = gs.getInGameAllianceState && gs.getInGameAllianceState();
+    const allianceStateMethods = allianceState ? methodNames(allianceState) : [];
+    let alliance = null;
+    try {
+      alliance = allianceState && allianceState.getAlliance && allianceState.getAlliance();
+    } catch (e) {
+      alliance = null;
+    }
+    const allianceMethods = alliance ? methodNames(alliance) : [];
+    const allianceSnapshot = {};
+    if (alliance) {
+      const getters = allianceMethods.filter(function (n) {
+        return /^get|^is|^has/i.test(n);
+      });
+      for (let i = 0; i < getters.length; i++) {
+        const g = getters[i];
+        const got = callZeroArg(alliance, g);
+        if (got.missing || got.skip) continue;
+        if (got.error) {
+          allianceSnapshot[g] = { error: got.error };
+          continue;
+        }
+        allianceSnapshot[g] = serializeProbeValue(got.value, 0);
+      }
+      // members detail
+      try {
+        const members = alliance.getMembers && alliance.getMembers();
+        if (members && members.length) {
+          allianceSnapshot.memberDetails = members.slice(0, 40).map(function (m) {
+            const mm = methodNames(m);
+            const row = { methods: mm.filter(function (n) { return interestingAllianceName(n); }) };
+            for (let j = 0; j < mm.length; j++) {
+              if (!/^get|^is/i.test(mm[j])) continue;
+              const gotM = callZeroArg(m, mm[j]);
+              if (!gotM.missing && !gotM.skip && !gotM.error) {
+                row[mm[j]] = serializeProbeValue(gotM.value, 0);
+              }
+            }
+            if (m.playerID != null) row.playerID = m.playerID;
+            if (m.allianceLeader != null) row.allianceLeader = m.allianceLeader;
+            return row;
+          });
+        }
+      } catch (e2) {
+        allianceSnapshot.membersError = e2 && e2.message ? e2.message : String(e2);
+      }
+    }
+
+    function interestingAllianceName(n) {
+      return /alliance|coalition|member|leader|flag|banner|emblem|desc|name|invite|kick|leave|disband|promot|rank|role|upgrade|join|create|edit|set/i.test(
+        n,
+      );
+    }
+
+    const stateInteresting = allianceStateMethods.filter(interestingAllianceName);
+
+    // UI controllers
+    const uiHits = [];
+    try {
+      const ui = hup.ui || {};
+      for (const k in ui) {
+        if (!Object.prototype.hasOwnProperty.call(ui, k)) continue;
+        if (!/alliance|coalition|diplo|foreign|relation/i.test(k)) continue;
+        const ctrl = ui[k];
+        uiHits.push({
+          key: k,
+          methods: ctrl ? methodNames(ctrl).filter(interestingAllianceName).slice(0, 60) : [],
+        });
+      }
+    } catch (e3) {}
+
+    // Scan webpack module factories for Alliance/Coalition action strings
+    const webpackHits = [];
+    try {
+      const req = webpackRequire();
+      const factories = req.m || {};
+      const ids = Object.keys(factories);
+      const needle =
+        /Alliance|Coalition|LeaveAlliance|Disband|CreateAlliance|Promote|AllianceFlag|UltAlliance|InGameAlliance/i;
+      for (let i = 0; i < ids.length && webpackHits.length < 80; i++) {
+        const id = ids[i];
+        let src = "";
+        try {
+          src = String(factories[id] || "");
+        } catch (e4) {
+          continue;
+        }
+        if (!needle.test(src)) continue;
+        const classMatches = src.match(/ultshared\.action\.[A-Za-z0-9_]+/g) || [];
+        const nameMatches = src.match(/[A-Za-z]*(?:Alliance|Coalition)[A-Za-z]*/g) || [];
+        const uniq = {};
+        const classes = [];
+        for (let c = 0; c < classMatches.length; c++) {
+          if (!uniq[classMatches[c]]) {
+            uniq[classMatches[c]] = 1;
+            classes.push(classMatches[c]);
+          }
+        }
+        const names = [];
+        for (let n = 0; n < nameMatches.length && names.length < 20; n++) {
+          if (!uniq["n:" + nameMatches[n]]) {
+            uniq["n:" + nameMatches[n]] = 1;
+            names.push(nameMatches[n]);
+          }
+        }
+        // Try requiring and listing export keys
+        let exportKeys = [];
+        let exportSample = null;
+        try {
+          const mod = req(id);
+          if (mod && typeof mod === "object") {
+            exportKeys = Object.keys(mod).slice(0, 20);
+            for (let ek = 0; ek < exportKeys.length; ek++) {
+              const ex = mod[exportKeys[ek]];
+              if (typeof ex === "function") {
+                try {
+                  const proto = ex.prototype;
+                  const pnames = proto ? methodNames(proto).slice(0, 15) : [];
+                  const clsHint =
+                    (proto && proto["@c"]) ||
+                    (ex["@c"]) ||
+                    null;
+                  exportSample = exportSample || {
+                    key: exportKeys[ek],
+                    protoMethods: pnames,
+                    cls: clsHint,
+                  };
+                  // Instantiate with no args if looks like Action
+                  if (/Action|Alliance|Coalition/i.test(exportKeys[ek] + names.join(","))) {
+                    try {
+                      const inst = new ex();
+                      if (inst && inst["@c"]) {
+                        exportSample = {
+                          key: exportKeys[ek],
+                          cls: inst["@c"],
+                          keys: Object.keys(inst).slice(0, 30),
+                          methods: methodNames(inst).slice(0, 20),
+                        };
+                      }
+                    } catch (eNew) {}
+                  }
+                } catch (eProto) {}
+              }
+            }
+          }
+        } catch (eReq) {}
+        webpackHits.push({
+          moduleId: id,
+          classes: classes.slice(0, 15),
+          names: names.slice(0, 15),
+          exportKeys: exportKeys,
+          exportSample: exportSample,
+          srcLen: src.length,
+        });
+      }
+    } catch (eW) {
+      webpackHits.push({ error: eW && eW.message ? eW.message : String(eW) });
+    }
+
+    // foreign affairs alliance helpers
+    let faMethods = [];
+    try {
+      faMethods = methodNames(gs.getForeignAffairsState()).filter(interestingAllianceName);
+    } catch (eFa) {}
+
+    return {
+      observedAt: new Date().toISOString(),
+      gameId: hup.config.userData.gameID,
+      playerId: hup.config.userData.playerID,
+      note:
+        "Read-only probe for coalition admin wiring. Writes (create/leave/disband/promote/edit flag) need matching Ult* Action ctors from webpackHits.",
+      inGameAllianceState: {
+        methods: allianceStateMethods,
+        interesting: stateInteresting,
+      },
+      alliance: {
+        present: !!alliance,
+        methods: allianceMethods,
+        snapshot: allianceSnapshot,
+      },
+      foreignAffairsInteresting: faMethods,
+      uiControllers: uiHits,
+      webpackHits: webpackHits,
+      knownWriteGap:
+        "MCP currently has coalition READS + alliance chat only. Admin writes not implemented yet.",
+    };
+  }
+
+  function probeAllianceActionDeep() {
+    rebind();
+    const req = webpackRequire();
+    const out = { modules: {} };
+    const ids = ["12466", "5127", "6141", "7340", "22871", "16300", "15103"];
+    for (let i = 0; i < ids.length; i++) {
+      const id = ids[i];
+      let src = "";
+      try { src = String((req.m || {})[id] || ""); } catch (e) { src = ""; }
+      const actionEnums = src.match(/allianceAction\s*[:=]\s*[0-9]+/g) || [];
+      const stringEnums = src.match(/["'](?:CREATE|LEAVE|DISBAND|UPDATE|MODIFY|INVITE|KICK|PROMOTE|ACCEPT|DECLINE|JOIN|FLAG|NAME|DESCRIPTION)[A-Z_]*["']/gi) || [];
+      const numericAssign = src.match(/allianceAction[^;]{0,80}/g) || [];
+      let exports = null;
+      let ctorProbe = null;
+      try {
+        const mod = req(Number(id));
+        exports = mod && typeof mod === "object" ? Object.keys(mod) : [];
+        for (const k of exports || []) {
+          const ex = mod[k];
+          if (typeof ex !== "function") continue;
+          try {
+            const inst = new ex();
+            ctorProbe = {
+              key: k,
+              cls: inst["@c"],
+              keys: Object.keys(inst),
+              sample: serializeProbeValue(inst, 0),
+              methods: methodNames(inst).slice(0, 30),
+            };
+            // try setData if present
+            if (typeof inst.setData === "function") {
+              ctorProbe.setDataLength = inst.setData.length;
+            }
+          } catch (e2) {
+            ctorProbe = { key: k, newError: e2 && e2.message ? e2.message : String(e2) };
+          }
+        }
+      } catch (e3) {
+        exports = { error: e3.message };
+      }
+      // Extract enum-like blocks around AllianceAction
+      const enumBlocks = [];
+      const re = /AllianceAction|allianceAction|CREATE_COALITION|DISBAND|LEAVE|PROMOTE|MODIFY_COALITION|InGameAlliance/gi;
+      let m;
+      const seen = {};
+      while ((m = re.exec(src)) && enumBlocks.length < 30) {
+        const start = Math.max(0, m.index - 120);
+        const snip = src.slice(start, m.index + 200).replace(/\s+/g, " ");
+        if (seen[snip]) continue;
+        seen[snip] = 1;
+        enumBlocks.push(snip);
+      }
+      out.modules[id] = {
+        srcLen: src.length,
+        actionEnums: actionEnums,
+        stringEnums: [...new Set(stringEnums)].slice(0, 40),
+        numericAssign: numericAssign.slice(0, 20),
+        exports: exports,
+        ctorProbe: ctorProbe,
+        enumBlocks: enumBlocks.slice(0, 25),
+      };
+    }
+    // Also try to read coalitionController from hup.ui with full method list
+    try {
+      const cc = hup.ui && hup.ui.coalitionController;
+      out.coalitionController = {
+        present: !!cc,
+        methods: cc ? methodNames(cc) : [],
+      };
+      const ig = hup.ui && (hup.ui.inGameAllianceController || hup.ui.ingameAllianceController);
+      out.inGameAllianceController = {
+        present: !!ig,
+        methods: ig ? methodNames(ig).slice(0, 80) : [],
+        keys: ig ? Object.keys(ig).slice(0, 40) : [],
+      };
+      // search ui keys
+      out.uiKeys = Object.keys(hup.ui || {}).filter(function (k) {
+        return /alliance|coalition/i.test(k);
+      });
+    } catch (e4) {
+      out.uiError = e4.message;
+    }
+    // ALLIANCE_ENUM_LOCATOR
+    try {
+      const Fmod = req(51759);
+      out.module51759Keys = Fmod ? Object.keys(Fmod) : [];
+      out.allianceActionEnum =
+        Fmod && Fmod.F ? Object.assign({}, Fmod.F) : null;
+    } catch (eF) {
+      out.allianceActionEnumError = eF && eF.message ? eF.message : String(eF);
+    }
+    try {
+      const hits = [];
+      function pushCtrl(path, ctrl) {
+        if (!ctrl || typeof ctrl.disbandCoalition !== "function") return;
+        hits.push({
+          path: path,
+          methods: methodNames(ctrl).slice(0, 60),
+        });
+      }
+      pushCtrl("hup.inGameAllianceController", hup.inGameAllianceController);
+      if (hup.s2) pushCtrl("hup.s2.inGameAllianceController", hup.s2.inGameAllianceController);
+      if (w.s2) pushCtrl("window.s2.inGameAllianceController", w.s2.inGameAllianceController);
+      const factories = req.m || {};
+      const ids = Object.keys(factories);
+      for (let i = 0; i < ids.length && hits.length < 12; i++) {
+        const id = ids[i];
+        const src = String(factories[id] || "");
+        if (!/disbandCoalition|modifyCoalition|changeLeaderTo/.test(src)) continue;
+        try {
+          const mod = req(Number(id));
+          if (!mod || typeof mod !== "object") continue;
+          const keys = Object.keys(mod);
+          for (let k = 0; k < keys.length; k++) {
+            const v = mod[keys[k]];
+            if (v && typeof v === "object") {
+              pushCtrl("webpack:" + id + "." + keys[k], v);
+              if (v.inGameAllianceController) {
+                pushCtrl(
+                  "webpack:" + id + "." + keys[k] + ".inGameAllianceController",
+                  v.inGameAllianceController,
+                );
+              }
+            }
+          }
+        } catch (e2) {}
+      }
+      out.controllerLocators = hits;
+    } catch (eL) {
+      out.locatorError = eL && eL.message ? eL.message : String(eL);
+    }
+    return out;
+  }
+
+  function dumpAccountProfile(args) {
+    rebind();
+    args = args || {};
+    const ud = hup.config.userData || {};
+    const secretKeys = {
+      userAuth: 1,
+      tstamp: 1,
+      password: 1,
+      token: 1,
+      auth: 1,
+    };
+    const userData = {};
+    for (const k in ud) {
+      if (!Object.prototype.hasOwnProperty.call(ud, k)) continue;
+      if (secretKeys[k]) {
+        userData[k] = "[REDACTED]";
+        continue;
+      }
+      try {
+        userData[k] = serializeProbeValue(ud[k], 0);
+      } catch (e) {
+        userData[k] = "[error]";
+      }
+    }
+
+    const interesting =
+      /level|xp|exp|experience|win|loss|kd|kill|death|rating|rank|score|elo|skill|prestige|veteran|account|profile|stat/i;
+    const profileHits = {};
+    const profileMethods = [];
+    let profile = null;
+    try {
+      profile = hup.gameState.getPlayerProfile && hup.gameState.getPlayerProfile();
+    } catch (e) {
+      profile = null;
+    }
+    if (profile) {
+      profileMethods.push.apply(profileMethods, methodNames(profile));
+      for (let i = 0; i < profileMethods.length; i++) {
+        const m = profileMethods[i];
+        if (!interesting.test(m)) continue;
+        const got = callZeroArg(profile, m);
+        if (got.missing || got.skip) continue;
+        if (got.error) {
+          profileHits[m] = { error: got.error };
+          continue;
+        }
+        profileHits[m] = serializeProbeValue(got.value, 0);
+      }
+    }
+
+    const selfPlayerHits = {};
+    const selfPlayerMethods = [];
+    try {
+      const self = hup.config.userData.playerID;
+      const player = hup.gameState.getPlayerState().getPlayer(self);
+      if (player) {
+        selfPlayerMethods.push.apply(selfPlayerMethods, methodNames(player));
+        for (let j = 0; j < selfPlayerMethods.length; j++) {
+          const m2 = selfPlayerMethods[j];
+          if (!interesting.test(m2)) continue;
+          const got2 = callZeroArg(player, m2);
+          if (got2.missing || got2.skip) continue;
+          if (got2.error) {
+            selfPlayerHits[m2] = { error: got2.error };
+            continue;
+          }
+          selfPlayerHits[m2] = serializeProbeValue(got2.value, 0);
+        }
+      }
+    } catch (e3) {}
+
+    const parentHits = {};
+    try {
+      if (window.parent && window.parent !== window) {
+        const p = window.parent;
+        const keys = [];
+        try {
+          for (const k in p) {
+            if (/level|xp|experience|winrate|profile|user|account/i.test(k)) keys.push(k);
+            if (keys.length >= 40) break;
+          }
+        } catch (e4) {}
+        parentHits.interestingKeys = keys;
+      }
+    } catch (e5) {
+      parentHits.error = e5 && e5.message ? e5.message : String(e5);
+    }
+
+    const hasLevel =
+      profileHits.getLevel != null ||
+      profileHits.getAccountLevel != null ||
+      userData.level != null ||
+      userData.accountLevel != null;
+    const hasXp =
+      profileHits.getExperience != null ||
+      profileHits.getXp != null ||
+      userData.experience != null ||
+      userData.xp != null;
+
+    return {
+      observedAt: new Date().toISOString(),
+      gameId: ud.gameID,
+      siteUserId: ud.siteUserID,
+      playerId: ud.playerID,
+      available: {
+        accountLevel: !!hasLevel,
+        experience: !!hasXp,
+        careerWinRate: !!(
+          profileHits.getWinRate ||
+          profileHits.getWins ||
+          userData.winRate ||
+          userData.wins
+        ),
+      },
+      note:
+        "Website account level / XP / career win rate usually live on the lobby profile, not the Ultimate map client. Use get_players / get_stats for THIS-MAP ranking + combat K/D.",
+      userData: userData,
+      playerProfile: {
+        present: !!profile,
+        interestingGetters: profileHits,
+        methodSample: profileMethods.filter(function (n) {
+          return interesting.test(n);
+        }),
+      },
+      selfPlayer: {
+        interestingGetters: selfPlayerHits,
+        methodSample: selfPlayerMethods.filter(function (n) {
+          return interesting.test(n);
+        }),
+      },
+      parentFrame: parentHits,
+      probeOnly: !!args.probeOnly,
     };
   }
 
@@ -5324,7 +6768,7 @@
     if (depth == null) depth = 0;
     if (v == null) return null;
     if (typeof v === "number" || typeof v === "boolean") return v;
-    if (typeof v === "string") return v.length > 240 ? v.slice(0, 240) + "…" : v;
+    if (typeof v === "string") return v.length > 240 ? v.slice(0, 240) + "ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¦" : v;
     if (depth > 3) return "[depth]";
     if (typeof v === "function") return "[fn:" + (v.length || 0) + "]";
     if (Array.isArray(v)) {
@@ -5359,10 +6803,724 @@
     }
   }
 
+  function coercePoints(v) {
+    if (v == null) return null;
+    if (typeof v === "number" && Number.isFinite(v)) return v;
+    if (typeof v === "string" && v.trim() !== "" && Number.isFinite(Number(v))) {
+      return Number(v);
+    }
+    if (typeof v === "object") {
+      try {
+        if (typeof v.getValue === "function") return coercePoints(v.getValue());
+        if (typeof v.valueOf === "function" && typeof v.valueOf() === "number") {
+          return v.valueOf();
+        }
+        if (v.points != null) return coercePoints(v.points);
+        if (v.value != null) return coercePoints(v.value);
+        if (v.amount != null) return coercePoints(v.amount);
+        if (v.total != null) return coercePoints(v.total);
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  function sumPlayerVictoryPoints(playerId) {
+    try {
+      const map = hup.gameState.getMapState();
+      // MapState.getVictoryPoints(playerId) is the live "Meine Punkte" source
+      if (typeof map.getVictoryPoints === "function") {
+        try {
+          const arity = map.getVictoryPoints.length;
+          let raw = null;
+          if (arity >= 1) raw = map.getVictoryPoints(playerId);
+          else {
+            // try with id anyway
+            try {
+              raw = map.getVictoryPoints(playerId);
+            } catch (e0) {
+              raw = map.getVictoryPoints();
+            }
+          }
+          const pts = coercePoints(raw);
+          if (pts != null) {
+            return {
+              points: pts,
+              via: "map.getVictoryPoints",
+              rawSample: serializeProbeValue(raw, 0),
+            };
+          }
+        } catch (eMap) {}
+      }
+      const provs = map.getPlayerProvinces(playerId) || [];
+      let sum = 0;
+      let used = null;
+      let rawSample = null;
+      let nonZero = 0;
+      for (let i = 0; i < provs.length; i++) {
+        const p = provs[i];
+        let v = null;
+        if (typeof p.getTotalVictoryPoints === "function") {
+          const raw = p.getTotalVictoryPoints();
+          if (rawSample == null) rawSample = serializeProbeValue(raw, 0);
+          v = coercePoints(raw);
+          used = used || "getTotalVictoryPoints";
+        }
+        if (v == null && typeof p.getVictoryPoints === "function") {
+          const a = coercePoints(p.getVictoryPoints());
+          const b =
+            typeof p.getBuildingVictoryPoints === "function"
+              ? coercePoints(p.getBuildingVictoryPoints())
+              : 0;
+          v = (a || 0) + (b || 0);
+          used = used || "getVictoryPoints+buildings";
+        }
+        if (typeof v === "number" && Number.isFinite(v)) {
+          sum += v;
+          if (v) nonZero++;
+        }
+      }
+      return {
+        points: Math.round(sum * 10) / 10,
+        via: used,
+        provinceCount: provs.length,
+        provincesWithPoints: nonZero,
+        rawSample: rawSample,
+      };
+    } catch (e) {
+      return {
+        points: null,
+        via: null,
+        error: e && e.message ? e.message : String(e),
+      };
+    }
+  }
+
+  function readPlayerRankingPoints(player) {
+    const names = [
+      "getVictoryPoints",
+      "getRankingPoints",
+      "getPoints",
+      "getScore",
+      "getVictoryPointScore",
+      "getRankingScore",
+      "getTotalVictoryPoints",
+      "getCurrentPoints",
+    ];
+    for (let i = 0; i < names.length; i++) {
+      const got = callZeroArg(player, names[i]);
+      if (got.missing || got.skip || got.error) continue;
+      if (typeof got.value === "number" && Number.isFinite(got.value)) {
+        return { points: got.value, via: names[i], confidence: "confirmed" };
+      }
+    }
+    const discovered = methodNames(player).filter(function (n) {
+      return /victory|ranking|points|score/i.test(n) && /^get/i.test(n);
+    });
+    for (let j = 0; j < discovered.length; j++) {
+      const got2 = callZeroArg(player, discovered[j]);
+      const coerced = coercePoints(got2.value);
+      if (coerced != null) {
+        return { points: coerced, via: discovered[j], confidence: "confirmed" };
+      }
+    }
+    const pid = player.getPlayerID && player.getPlayerID();
+    const summed = sumPlayerVictoryPoints(pid);
+    if (summed.points != null && summed.via === "map.getVictoryPoints") {
+      return {
+        points: summed.points,
+        via: summed.via,
+        confidence: "confirmed",
+        rawSample: summed.rawSample,
+      };
+    }
+    const selfId = hup.config.userData.playerID;
+    // Province VP sum fallback for self only (FoW makes foreign sums misleading).
+    if (pid === selfId && summed.points != null) {
+      return {
+        points: summed.points,
+        via: "provinceSum:" + summed.via,
+        confidence: summed.points > 0 ? "derived" : "weak",
+        provinceCount: summed.provinceCount,
+        provincesWithPoints: summed.provincesWithPoints,
+        rawSample: summed.rawSample,
+      };
+    }
+    return { points: null, via: null, confidence: "unknown" };
+  }
+
+  /**
+   * Rangliste & Belohnungen (Ranking & Rewards) ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â map victory points / Goldmark table.
+   * Not Hero Pass (use get_operations for that).
+   */
+  function dumpRankingRewards(args) {
+    rebind();
+    args = args || {};
+    const probeOnly = !!args.probeOnly;
+    const gs = hup.gameState;
+    const gi = gs.getGameInfoState();
+    const self = hup.config.userData.playerID;
+    const interestingGi = methodNames(gi).filter(function (n) {
+      return /victory|reward|gold|point|rank|end|finish|duration|solo|team|alliance|prize|win|condition|score|belohn/i.test(
+        n,
+      );
+    });
+    const giHits = {};
+    for (let i = 0; i < interestingGi.length; i++) {
+      const m = interestingGi[i];
+      if (!/^get|^is|^has/i.test(m)) continue;
+      const got = callZeroArg(gi, m);
+      if (got.missing || got.skip) continue;
+      if (got.error) {
+        giHits[m] = { error: got.error };
+        continue;
+      }
+      giHits[m] = serializeProbeValue(got.value, 0);
+    }
+
+    let scenario = null;
+    let scenarioHits = {};
+    try {
+      scenario = gi.getScenario && gi.getScenario();
+      if (scenario && typeof scenario === "object") {
+        const sMethods = methodNames(scenario);
+        for (let s = 0; s < sMethods.length; s++) {
+          if (!/^get|^is/i.test(sMethods[s])) continue;
+          if (
+            !/victory|reward|gold|point|rank|solo|team|prize|win|condition|name|duration|end/i.test(
+              sMethods[s],
+            )
+          ) {
+            continue;
+          }
+          const gotS = callZeroArg(scenario, sMethods[s]);
+          if (!gotS.missing && !gotS.skip && !gotS.error) {
+            scenarioHits[sMethods[s]] = serializeProbeValue(gotS.value, 0);
+          }
+        }
+        // also plain fields
+        try {
+          for (const k in scenario) {
+            if (!Object.prototype.hasOwnProperty.call(scenario, k)) continue;
+            if (typeof scenario[k] === "function") continue;
+            if (/victory|reward|gold|point|solo|team|prize|win/i.test(k)) {
+              scenarioHits["." + k] = serializeProbeValue(scenario[k], 0);
+            }
+          }
+        } catch (eSc) {}
+      }
+    } catch (eScenario) {}
+
+    // Heavy UI/webpack scan only in probeOnly (keeps normal reads fast)
+    const uiHits = [];
+    const webpackHits = [];
+    if (probeOnly) {
+      const ui = hup.ui || {};
+      for (const k in ui) {
+        if (!Object.prototype.hasOwnProperty.call(ui, k)) continue;
+        if (!/rank|reward|point|victory|score|prize|result|progress|standing|belohn/i.test(k)) {
+          continue;
+        }
+        const ctrl = ui[k];
+        const methods = ctrl ? methodNames(ctrl).slice(0, 80) : [];
+        const model = {};
+        if (ctrl) {
+          const modelGetters = methods.filter(function (n) {
+            return /reward|rank|point|victory|gold|prize|model|data|solo|team/i.test(n) && /^get/i.test(n);
+          });
+          for (let g = 0; g < modelGetters.length && g < 25; g++) {
+            const gotU = callZeroArg(ctrl, modelGetters[g]);
+            if (!gotU.missing && !gotU.skip && !gotU.error) {
+              model[modelGetters[g]] = serializeProbeValue(gotU.value, 0);
+            }
+          }
+          if (ctrl.model) model.model = serializeProbeValue(ctrl.model, 0);
+        }
+        uiHits.push({
+          key: k,
+          methods: methods.filter(function (n) {
+            return /reward|rank|point|victory|gold|prize|solo|team|open|update/i.test(n);
+          }),
+          sample: model,
+        });
+      }
+      try {
+        const req = webpackRequire();
+        const factories = req.m || {};
+        const ids = Object.keys(factories);
+        const needle =
+          /RankReward|VictoryReward|Goldmark|Belohnung|Einzelsieg|Teamsieg|RankingReward|getSoloVictory|getTeamVictory|victoryRewards/i;
+        for (let i = 0; i < ids.length && webpackHits.length < 40; i++) {
+          const id = ids[i];
+          let src = "";
+          try {
+            src = String(factories[id] || "");
+          } catch (eW) {
+            continue;
+          }
+          if (!needle.test(src)) continue;
+          const names =
+            src.match(/[A-Za-z]*(?:Reward|Victory|Goldmark|Ranking|Belohn|Sieg)[A-Za-z]*/g) ||
+            [];
+          const uniq = {};
+          const nameList = [];
+          for (let n = 0; n < names.length && nameList.length < 25; n++) {
+            if (uniq[names[n]]) continue;
+            uniq[names[n]] = 1;
+            nameList.push(names[n]);
+          }
+          let exportSample = null;
+          try {
+            const mod = req(Number(id));
+            if (mod && typeof mod === "object") {
+              const keys = Object.keys(mod).slice(0, 15);
+              for (let ek = 0; ek < keys.length; ek++) {
+                const ex = mod[keys[ek]];
+                if (ex && typeof ex === "object" && !exportSample) {
+                  exportSample = {
+                    key: keys[ek],
+                    keys: Object.keys(ex).slice(0, 30),
+                    methods: methodNames(ex).slice(0, 25),
+                  };
+                  const interesting = methodNames(ex).filter(function (nm) {
+                    return /reward|gold|victory|rank|solo|team|prize/i.test(nm);
+                  });
+                  exportSample.interesting = interesting;
+                  for (let im = 0; im < interesting.length && im < 15; im++) {
+                    const gotM = callZeroArg(ex, interesting[im]);
+                    if (!gotM.missing && !gotM.skip && !gotM.error) {
+                      exportSample["hit_" + interesting[im]] = serializeProbeValue(
+                        gotM.value,
+                        0,
+                      );
+                    }
+                  }
+                }
+                if (typeof ex === "function") {
+                  try {
+                    const inst = new ex();
+                    exportSample = {
+                      key: keys[ek],
+                      cls: inst["@c"] || null,
+                      keys: Object.keys(inst).slice(0, 30),
+                      methods: methodNames(inst).slice(0, 20),
+                    };
+                  } catch (eNew) {}
+                }
+              }
+              webpackHits.push({
+                moduleId: id,
+                names: nameList,
+                exportKeys: Object.keys(mod).slice(0, 20),
+                exportSample: exportSample,
+              });
+            }
+          } catch (eReq) {
+            webpackHits.push({
+              moduleId: id,
+              names: nameList,
+              error: eReq.message,
+            });
+          }
+        }
+      } catch (eWx) {
+        webpackHits.push({ error: eWx.message });
+      }
+    }
+
+    // DOM scrape if Ranking/Rewards panel open
+    let dom = null;
+    try {
+      const root = document.body;
+      const text = (root && root.innerText) || "";
+      if (/Rangliste|Belohnungen|Meine Punkte|Einzelsieg|Teamsieg|Goldmark/i.test(text)) {
+        const solo = text.match(/Einzelsieg[^0-9]{0,40}(\d[\d.,]*)/i);
+        const team = text.match(/Teamsieg[^0-9]{0,40}(\d[\d.,]*)/i);
+        const mine = text.match(/Meine Punkte[^0-9]{0,20}(\d[\d.,]*)/i);
+        const end = text.match(/ENDET AM\s*([0-9.]+)\s*-\s*([0-9:]+)/i);
+        const rewards = [];
+        const rewardRe =
+          /(\d+)\.?\s*(?:Platz|PLATZ)?[^+\n]{0,20}\+?\s*([\d.,]+)\s*Goldmark[^+\n]{0,40}(?:\+?\s*([\d.,]+)\s*Goldmark)?/gi;
+        let rm;
+        while ((rm = rewardRe.exec(text)) && rewards.length < 12) {
+          rewards.push({
+            rank: Number(rm[1]),
+            goldmarkSolo: Number(String(rm[2]).replace(/[.,]/g, "")),
+            goldmarkTeam: rm[3]
+              ? Number(String(rm[3]).replace(/[.,]/g, ""))
+              : null,
+          });
+        }
+        dom = {
+          myPoints: mine ? Number(String(mine[1]).replace(/[.,]/g, "")) : null,
+          soloVictoryPoints: solo
+            ? Number(String(solo[1]).replace(/[.,]/g, ""))
+            : null,
+          teamVictoryPoints: team
+            ? Number(String(team[1]).replace(/[.,]/g, ""))
+            : null,
+          gameEndLabel: end ? end[1] + " " + end[2] : null,
+          rewardsFromDom: rewards,
+        };
+      }
+    } catch (eDom) {
+      dom = { error: eDom.message };
+    }
+
+    // Prefer RankingState (UltRanking) for live Punkte / rewards
+    let rankingState = null;
+    let rankingFromState = null;
+    try {
+      const candidates = [];
+      const gsRankGetters = methodNames(gs).filter(function (n) {
+        return /rank|victory|reward/i.test(n) && /^get/i.test(n);
+      });
+      for (let rg = 0; rg < gsRankGetters.length; rg++) {
+        try {
+          candidates.push([gsRankGetters[rg], gs[gsRankGetters[rg]]()]);
+        } catch (eRg) {}
+      }
+      // Walk every game state object for ranking APIs
+      try {
+        const list = gs.getStatesList && gs.getStatesList();
+        if (list) {
+          rankingFromState = rankingFromState || {};
+          rankingFromState.stateKeys = Object.keys(list).slice(0, 80);
+          for (const sk in list) {
+            if (!Object.prototype.hasOwnProperty.call(list, sk)) continue;
+            let stObj = list[sk];
+            // Some lists store metadata only Ã¢â‚¬â€ resolve via getState(id)
+            if (
+              stObj &&
+              typeof stObj === "object" &&
+              typeof stObj.getRanking !== "function" &&
+              typeof gs.getState === "function"
+            ) {
+              try {
+                const resolved = gs.getState(Number(sk) || sk);
+                if (resolved) stObj = resolved;
+              } catch (eRes) {}
+            }
+            candidates.push(["state:" + sk, stObj]);
+          }
+        }
+      } catch (eList) {}
+      // Also scan hup for ranking-ish objects
+      try {
+        for (const hk in hup) {
+          if (!Object.prototype.hasOwnProperty.call(hup, hk)) continue;
+          if (!/rank|victory|reward/i.test(hk)) continue;
+          candidates.push(["hup." + hk, hup[hk]]);
+        }
+      } catch (eH) {}
+
+      const inspected = [];
+      for (let c = 0; c < candidates.length; c++) {
+        const name = candidates[c][0];
+        const st = candidates[c][1];
+        if (!st || typeof st !== "object") continue;
+        let methods = [];
+        try {
+          methods = methodNames(st);
+        } catch (eM) {
+          continue;
+        }
+        const interesting = methods.filter(function (m) {
+          return /rank|reward|point|victory|gold|player|team/i.test(m);
+        });
+        if (interesting.length) {
+          inspected.push({
+            name: name,
+            interesting: interesting.slice(0, 20),
+          });
+        }
+        const strong =
+          typeof st.getRankingByPlayerID === "function" ||
+          typeof st.getPlayerReward === "function" ||
+          typeof st.getEffectiveRanking === "function" ||
+          typeof st.getPlayerRankingPlace === "function" ||
+          (typeof st.getRanking === "function" &&
+            typeof st.getPlayerMap === "function");
+        if (strong) {
+          // Ignore stubs where getRanking() is literally false/empty
+          let ok = true;
+          try {
+            if (typeof st.getRanking === "function") {
+              const g = st.getRanking();
+              if (g === false || g == null) ok = false;
+            }
+          } catch (eG) {
+            ok = true; // still try other methods
+          }
+          if (
+            ok ||
+            typeof st.getRankingByPlayerID === "function" ||
+            typeof st.getPlayerReward === "function"
+          ) {
+            rankingState = st;
+            rankingFromState = Object.assign({}, rankingFromState || {}, {
+              via: name,
+              methods: interesting.slice(0, 50),
+            });
+            break;
+          }
+        }
+      }
+      if (!rankingState) {
+        rankingFromState = Object.assign({}, rankingFromState || {}, {
+          via: null,
+          candidateCount: candidates.length,
+          inspected: inspected.slice(0, 60),
+        });
+      }
+    } catch (eRS) {
+      rankingFromState = {
+        error: eRS && eRS.message ? eRS.message : String(eRS),
+      };
+    }
+
+    function entryPoints(entry) {
+      if (entry == null) return null;
+      const coerced = coercePoints(entry);
+      if (coerced != null) return coerced;
+      if (typeof entry !== "object") return null;
+      const keys = [
+        "points",
+        "victoryPoints",
+        "score",
+        "rankingPoints",
+        "value",
+        "amount",
+      ];
+      for (let k = 0; k < keys.length; k++) {
+        if (entry[keys[k]] != null) {
+          const c = coercePoints(entry[keys[k]]);
+          if (c != null) return c;
+        }
+      }
+      try {
+        if (typeof entry.getPoints === "function") return coercePoints(entry.getPoints());
+        if (typeof entry.getVictoryPoints === "function")
+          return coercePoints(entry.getVictoryPoints());
+        if (typeof entry.getScore === "function") return coercePoints(entry.getScore());
+      } catch (eEnt) {}
+      return null;
+    }
+
+    // Ranking rows with points
+    const players = gs.getPlayerState().getPlayersArray() || [];
+    const ranking = [];
+    let rewardsFromState = null;
+    for (let p = 0; p < players.length; p++) {
+      const pl = players[p];
+      const nation = pl.getNationName && pl.getNationName();
+      if (!nation) continue;
+      const pid = pl.getPlayerID();
+      let pts = readPlayerRankingPoints(pl);
+      let reward = null;
+      if (rankingState) {
+        try {
+          const entry =
+            (rankingState.getRankingByPlayerID &&
+              rankingState.getRankingByPlayerID(pid)) ||
+            null;
+          const fromEntry = entryPoints(entry);
+          if (fromEntry != null) {
+            pts = {
+              points: fromEntry,
+              via: "rankingState.getRankingByPlayerID",
+              confidence: "confirmed",
+            };
+          }
+          if (typeof rankingState.getPlayerReward === "function") {
+            reward = serializeProbeValue(rankingState.getPlayerReward(pid), 0);
+          }
+        } catch (eEnt2) {}
+      }
+      const coal =
+        pl.getCoalition &&
+        pl.getCoalition() &&
+        (pl.getCoalition().getName
+          ? pl.getCoalition().getName()
+          : pl.getCoalition());
+      ranking.push({
+        playerId: pid,
+        name: pl.getName && pl.getName(),
+        nationName: nation,
+        rankingOrder: pl.getRankingOrder && pl.getRankingOrder(),
+        points: pts.points,
+        pointsVia: pts.via,
+        pointsConfidence: pts.confidence,
+        reward: reward,
+        defeated: !!(pl.isDefeated && pl.isDefeated()),
+        coalition: coal || null,
+        isSelf: pid === self,
+      });
+    }
+    if (rankingState) {
+      try {
+        const full =
+          rankingState.getRanking && rankingState.getRanking();
+        rankingFromState = Object.assign({}, rankingFromState || {}, {
+          rankingSample: serializeProbeValue(full, 0),
+          selfEntry: serializeProbeValue(
+            rankingState.getRankingByPlayerID &&
+              rankingState.getRankingByPlayerID(self),
+            0,
+          ),
+          selfReward: serializeProbeValue(
+            rankingState.getPlayerReward && rankingState.getPlayerReward(self),
+            0,
+          ),
+          selfPlace:
+            rankingState.getPlayerRankingPlace &&
+            rankingState.getPlayerRankingPlace(self),
+        });
+        // Build Goldmark table from unique rewards by place if shape allows
+        if (full && (Array.isArray(full) || typeof full === "object")) {
+          const rows = Array.isArray(full) ? full : Object.values(full);
+          rewardsFromState = rows.slice(0, 20).map(function (row, idx) {
+            return {
+              rank:
+                coercePoints(row && (row.place || row.rank || row.rankingOrder)) ||
+                idx + 1,
+              points: entryPoints(row),
+              reward: serializeProbeValue(
+                row && (row.reward || row.goldmark || row.goldReward),
+                0,
+              ),
+              raw: serializeProbeValue(row, 0),
+            };
+          });
+        }
+      } catch (eFull) {
+        rankingFromState = Object.assign({}, rankingFromState || {}, {
+          fullError: eFull.message,
+        });
+      }
+    }
+    ranking.sort(function (a, b) {
+      return (a.rankingOrder || 999) - (b.rankingOrder || 999);
+    });
+
+    const selfRow = ranking.find(function (r) {
+      return r.isSelf;
+    });
+    const selfSum = sumPlayerVictoryPoints(self);
+
+    const victoryConditions = {
+      soloPoints:
+        giHits.getVictoryPoints != null
+          ? giHits.getVictoryPoints
+          : gi.getVictoryPoints && gi.getVictoryPoints(),
+      teamPoints:
+        giHits.getTeamVictoryPoints != null
+          ? giHits.getTeamVictoryPoints
+          : gi.getTeamVictoryPoints && gi.getTeamVictoryPoints(),
+      hasSoloVictory: gi.hasSoloVictory && gi.hasSoloVictory(),
+      hasTeamVictory: gi.hasTeamVictory && gi.hasTeamVictory(),
+      isDynamicTeamGame: gi.isDynamicTeamGame && gi.isDynamicTeamGame(),
+      vpPercent: gi.getVictoryPercent && gi.getVictoryPercent(),
+      note:
+        "soloPoints = GameInfo.getVictoryPoints(); teamPoints = getTeamVictoryPoints(). Goldmark table needs Belohnungen tab open or reward config probe.",
+    };
+    if (dom && dom.soloVictoryPoints != null) {
+      victoryConditions.soloPoints = victoryConditions.soloPoints || dom.soloVictoryPoints;
+      victoryConditions.soloFromDom = dom.soloVictoryPoints;
+    }
+    if (dom && dom.teamVictoryPoints != null) {
+      victoryConditions.teamPoints = victoryConditions.teamPoints || dom.teamVictoryPoints;
+      victoryConditions.teamFromDom = dom.teamVictoryPoints;
+    }
+
+    let endDate = null;
+    try {
+      endDate = gi.getEndDate && gi.getEndDate();
+    } catch (eEnd) {
+      endDate = null;
+    }
+    const gameEnd = {
+      endOfGame: gi.getEndOfGame && gi.getEndOfGame(),
+      endDate: serializeProbeValue(endDate, 0),
+      endDateIso:
+        typeof endDate === "number" && endDate > 1e12
+          ? new Date(endDate).toISOString()
+          : typeof endDate === "number" && endDate > 1e9
+            ? new Date(endDate * 1000).toISOString()
+            : null,
+      secondsToEnd: (function () {
+        const ct = gi.getClientTime && gi.getClientTime();
+        if (typeof endDate !== "number" || typeof ct !== "number") return null;
+        const endMs = endDate > 1e12 ? endDate : endDate * 1000;
+        const nowMs = ct > 1e12 ? ct : ct * 1000;
+        return Math.round((endMs - nowMs) / 1000);
+      })(),
+      remainingDay: gi.getRemainingDayTimeHR && gi.getRemainingDayTimeHR(),
+      dayOfGame: gi.getDayOfGame && gi.getDayOfGame(),
+      clientTime: gi.getClientTime && gi.getClientTime(),
+      nextDayTime: gi.getNextDayTime && gi.getNextDayTime(),
+      isFixedDurationGame: gi.isFixedDurationGame && gi.isFixedDurationGame(),
+      endLabelFromDom: dom && dom.gameEndLabel,
+    };
+
+    if (probeOnly) {
+      return {
+        observedAt: new Date().toISOString(),
+        gameId: hup.config.userData.gameID,
+        probeOnly: true,
+        gameInfoHits: giHits,
+        interestingGiMethods: interestingGi,
+        scenarioHits: scenarioHits,
+        uiHits: uiHits,
+        webpackHits: webpackHits.slice(0, 25),
+        dom: dom,
+      };
+    }
+
+    return {
+      observedAt: new Date().toISOString(),
+      gameId: hup.config.userData.gameID,
+      note:
+        "Map ranking points & victory Goldmark (Belohnungen). Not Hero Pass ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â use get_operations for that. Open Rangliste/Belohnungen panel for DOM fallback.",
+      myPoints: {
+        points:
+          (selfRow && selfRow.points) != null
+            ? selfRow.points
+            : selfSum.points,
+        via: (selfRow && selfRow.pointsVia) || selfSum.via,
+        confidence: (selfRow && selfRow.pointsConfidence) || "derived",
+        rank: selfRow && selfRow.rankingOrder,
+        provinceCount: selfSum.provinceCount,
+        provincesWithPoints: selfSum.provincesWithPoints,
+        rawSample: selfSum.rawSample,
+      },
+      victoryConditions: victoryConditions,
+      ranking: ranking,
+      rewards:
+        rewardsFromState && rewardsFromState.length
+          ? { via: "rankingState", rows: rewardsFromState }
+          : dom && dom.rewardsFromDom && dom.rewardsFromDom.length
+            ? { via: "dom", rows: dom.rewardsFromDom }
+            : null,
+      gameEnd: gameEnd,
+      scenarioName: scenario && scenario.ingameName,
+      rankingFromState: rankingFromState,
+      tip:
+        "For Goldmark Belohnungen rows and Meine Punkte if points read as 0: keep the Rangliste/Belohnungen panel open, then call get_ranking_rewards again (DOM scrape).",
+      probe: {
+        vpTargetRaw: gi.getVictoryPoints && gi.getVictoryPoints(),
+        teamVictoryRaw: gi.getTeamVictoryPoints && gi.getTeamVictoryPoints(),
+        giHitKeys: Object.keys(giHits),
+        domScraped: !!dom && !dom.error,
+        hasRankingState: !!rankingState,
+        dom: dom,
+      },
+    };
+  }
+
   /**
    * Operations / Hero Pass (account battle-pass). Read-only.
    * Point rules come from the Operations UI. Live progress is on the lobby
-   * shell (parent page), not Ultimate hup — probe parent + known controllers.
+   * shell (parent page), not Ultimate hup ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â probe parent + known controllers.
    */
   function dumpOperations(args) {
     rebind();
@@ -5405,11 +7563,11 @@
       ],
       rewardTiers: {
         free: "Claimable without payment when points unlock the slot.",
-        pro: "Paid Battle Pass — MCP never purchases or unlocks this.",
+        pro: "Paid Battle Pass ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â MCP never purchases or unlocks this.",
       },
       levelingAdvice: [
         "Rank objectives by points: hero defeat 500 > capital 300 > unit kill 20.",
-        "Use Operations as a preference signal inside an already-valid war plan — never as a reason to declare war.",
+        "Use Operations as a preference signal inside an already-valid war plan ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â never as a reason to declare war.",
         "Claim free-tier rewards when exposed; never buy Battle Pass / Goldmark packages via MCP.",
         "If progress is maxed (e.g. 10000/10000), focus free claims and ignore Pro locks.",
       ],
@@ -5426,7 +7584,7 @@
       }
       for (let i = 0; i < keys.length; i++) {
         if (!/operat|battle|pass|heroPass|challenge|quest|season|reward|bp/i.test(keys[i])) continue;
-        // Skip generic in-game event feeds — not the Hero Pass.
+        // Skip generic in-game event feeds ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â not the Hero Pass.
         if (/^events?$/i.test(keys[i]) || /gameEvent/i.test(keys[i])) continue;
         controllers[label + "." + keys[i]] = interestingNames(obj[keys[i]]);
       }
@@ -5651,6 +7809,16 @@
     cancelMarketOrder,
     sendDiploMessage,
     setRelation,
+    dumpCoalition,
+    createCoalition,
+    modifyCoalition,
+    leaveCoalition,
+    disbandCoalition,
+    kickCoalitionMember,
+    promoteCoalitionLeader,
+    inviteToCoalition,
+    acceptCoalitionApplicant,
+    declineCoalitionApplicant,
     createTradeOffer,
     respondTradeOffer,
     deployHero,
@@ -5668,9 +7836,16 @@
     getProvinces,
     getEconomy,
     getPlayers,
+    dumpAccountProfile,
+    probeAllianceAdmin,
+    probeAllianceActionDeep,
     getMilitary,
     connectorProbe,
     dumpOperations,
+    dumpRankingRewards,
+    dumpInventoryProbe,
+    dumpInventory,
+    usePremiumItem,
     stopArmy,
     splitArmy,
     previewArmyOrder,
@@ -5743,6 +7918,10 @@
         });
       case "get_heroes":
         return dumpHeroes();
+      case "probe_inventory":
+        return dumpInventoryProbe();
+      case "get_inventory":
+        return dumpInventory(args);
       case "get_stats":
         return dumpAllStats();
       case "get_war_picture":
@@ -5774,6 +7953,75 @@
         return getEconomy(args);
       case "get_players":
         return getPlayers(args);
+      case "get_account_profile":
+      case "probe_account_profile":
+        return dumpAccountProfile(args);
+      case "probe_alliance_admin":
+        return probeAllianceAdmin(args);
+      case "probe_alliance_action_deep":
+        return probeAllianceActionDeep();
+      case "get_coalition":
+        return dumpCoalition();
+      case "create_coalition":
+        return createCoalition(
+          args.name,
+          args.description,
+          args.flagBase64 || args.flag || null,
+        );
+      case "modify_coalition":
+        return modifyCoalition(
+          args.name,
+          args.description,
+          args.flagBase64 !== undefined
+            ? args.flagBase64
+            : args.flag !== undefined
+              ? args.flag
+              : null,
+        );
+      case "leave_coalition":
+        return leaveCoalition();
+      case "disband_coalition":
+        return disbandCoalition();
+      case "kick_coalition_member":
+        return kickCoalitionMember(
+          args.playerIdOrName != null
+            ? args.playerIdOrName
+            : args.playerId != null
+              ? args.playerId
+              : args.name,
+        );
+      case "promote_coalition_leader":
+        return promoteCoalitionLeader(
+          args.playerIdOrName != null
+            ? args.playerIdOrName
+            : args.playerId != null
+              ? args.playerId
+              : args.name,
+        );
+      case "invite_to_coalition":
+        return inviteToCoalition(
+          args.playerIdOrName != null
+            ? args.playerIdOrName
+            : args.playerId != null
+              ? args.playerId
+              : args.name,
+        );
+      case "accept_coalition_applicant":
+        return acceptCoalitionApplicant(
+          args.playerIdOrName != null
+            ? args.playerIdOrName
+            : args.playerId != null
+              ? args.playerId
+              : args.name,
+        );
+      case "decline_coalition_applicant":
+        return declineCoalitionApplicant(
+          args.playerIdOrName != null
+            ? args.playerIdOrName
+            : args.playerId != null
+              ? args.playerId
+              : args.name,
+        );
       case "get_military":
         return getMilitary(args);
       case "connector_probe":
@@ -5782,6 +8030,15 @@
         return dumpOperations(Object.assign({}, args, { probeOnly: true }));
       case "get_operations":
         return dumpOperations(args);
+      case "get_ranking_rewards":
+      case "get_victory_rewards":
+      case "probe_ranking_rewards":
+        return dumpRankingRewards(
+          Object.assign({}, args, {
+            probeOnly:
+              method === "probe_ranking_rewards" ? true : !!args.probeOnly,
+          }),
+        );
       case "set_allocation":
         return setAllocation(args);
       case "stop_army":
@@ -5826,6 +8083,9 @@
         return setAggression(Number(args.armyId), Number(args.level));
       case "deploy_hero":
         return deployHero(args.heroIdOrName, args.provinceIdOrName);
+      case "use_premium_item":
+      case "use_inventory_item":
+        return usePremiumItem(args);
       case "construct_building":
       case "constructBuilding":
         return constructBuilding(args.provinceIdOrName, Number(args.upgradeId));

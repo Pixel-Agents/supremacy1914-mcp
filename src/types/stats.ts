@@ -46,6 +46,12 @@ export interface RankingEntry {
   readonly capitalId?: number;
   readonly coalitionName?: string;
   readonly teamId?: number;
+  /** THIS-MAP combat tallies when available (not website account XP). */
+  readonly kills?: number | null;
+  readonly deaths?: number | null;
+  readonly kd?: number | null;
+  readonly provincesCaptured?: number | null;
+  readonly provincesLost?: number | null;
 }
 
 export interface ProvinceSummary {

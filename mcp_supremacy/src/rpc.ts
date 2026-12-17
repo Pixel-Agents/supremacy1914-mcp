@@ -28,6 +28,10 @@ const CACHEABLE = new Set([
   "get_provinces",
   "get_economy",
   "get_players",
+  "get_account_profile",
+  "get_coalition",
+  "get_ranking_rewards",
+  "get_inventory",
   "get_military",
   "get_operations",
 ]);
@@ -57,6 +61,9 @@ function deadlineMs(name: string, write: boolean): number {
     name === "get_provinces" ||
     name === "get_economy" ||
     name === "get_military" ||
+    name === "get_ranking_rewards" ||
+    name === "get_inventory" ||
+    name === "probe_inventory" ||
     name === "campaign_snapshot"
   ) {
     return 40_000;

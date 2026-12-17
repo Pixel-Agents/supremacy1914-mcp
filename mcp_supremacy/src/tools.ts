@@ -91,7 +91,7 @@ export const TOOLS: ToolDef[] = [
   {
     name: "list_games",
     description:
-      "List joined maps (getMyGames) with index, gameId, title, day. Works from lobby after login — no ensure_ready(gameId) needed.",
+      "List joined maps (getMyGames) with index, gameId, title, day. Works from lobby after login â€” no ensure_ready(gameId) needed.",
     inputSchema: readSchema(),
   },
   {
@@ -173,6 +173,24 @@ export const TOOLS: ToolDef[] = [
     inputSchema: readSchema(),
   },
   {
+    name: "probe_inventory",
+    description: "Read-only RE probe for Inventar / premium owned items.",
+    inputSchema: readSchema(),
+  },
+  {
+    name: "get_inventory",
+    description:
+      "Inventar boosters/packs (morale, army %, construction/production skips, resource packs). Includes category + where to use. Heroes stay in get_heroes unless includeHeroes.",
+    inputSchema: readSchema({
+      category: {
+        type: "string",
+        description:
+          "Optional filter: morale_boost|army_boost|construction_skip|production_skip|resource_pack|booster|other",
+      },
+      includeHeroes: { type: "boolean" },
+    }),
+  },
+  {
     name: "get_news",
     description: "Newspaper articles for a day",
     inputSchema: readSchema({
@@ -182,8 +200,20 @@ export const TOOLS: ToolDef[] = [
   },
   {
     name: "get_stats",
-    description: "Game clock, ranking, combat K/D, province morale/VP",
+    description:
+      "Game clock, ranking (points + THIS-MAP kills/deaths/kd), self combat K/D, province morale. vpTargetâ‰ˆsolo victory threshold; for Goldmark Belohnungen / team threshold use get_ranking_rewards.",
     inputSchema: readSchema(),
+  },
+  {
+    name: "get_ranking_rewards",
+    description:
+      "Rangliste & Belohnungen: my points, ranking with VP, solo/team victory thresholds, Goldmark reward table when client/UI exposes it. Not Hero Pass (get_operations). Optional probeOnly.",
+    inputSchema: readSchema({
+      probeOnly: {
+        type: "boolean",
+        description: "Return GameInfo/UI/webpack probe dumps only",
+      },
+    }),
   },
   {
     name: "get_finance_picture",
@@ -336,7 +366,7 @@ export const TOOLS: ToolDef[] = [
   },
   {
     name: "set_aggression",
-    description: "Set army aggressiveness 1–5 (0 = default)",
+    description: "Set army aggressiveness 1â€“5 (0 = default)",
     inputSchema: writeSchema(
       {
         armyId: { type: "number" },
@@ -355,6 +385,29 @@ export const TOOLS: ToolDef[] = [
         provinceIdOrName: { type: ["string", "number"] },
       },
       ["heroIdOrName", "provinceIdOrName"],
+    ),
+    write: true,
+  },
+  {
+    name: "use_premium_item",
+    description:
+      "Use an Inventar booster/pack (UsePremiumAction). Province items need provinceIdOrName; army boosts need armyId. Requires writes + confirm.",
+    inputSchema: writeSchema(
+      {
+        premiumId: { type: ["string", "number"] },
+        premiumIdOrName: { type: ["string", "number"] },
+        name: { type: "string" },
+        amount: { type: "number" },
+        provinceIdOrName: { type: ["string", "number"] },
+        provinceId: { type: "number" },
+        armyId: { type: "number" },
+        researchId: { type: "number" },
+        target: {
+          type: "string",
+          description: "Optional override: province|army|research",
+        },
+      },
+      [],
     ),
     write: true,
   },
@@ -470,7 +523,7 @@ export const TOOLS: ToolDef[] = [
   {
     name: "set_relation",
     description:
-      "Change diplomatic relation (-2 war … 3 RoW … 7 military authority)",
+      "Change diplomatic relation (-2 war â€¦ 3 RoW â€¦ 7 military authority)",
     inputSchema: writeSchema(
       {
         playerIdOrName: { type: ["string", "number"] },
@@ -483,9 +536,123 @@ export const TOOLS: ToolDef[] = [
     write: true,
   },
   {
+    name: "get_coalition",
+    description:
+      "Current in-game coalition (name, description, flag, members, applicants) or join eligibility if none.",
+    inputSchema: readSchema(),
+  },
+  {
+    name: "create_coalition",
+    description:
+      "Create a coalition with name + description (optional flagBase64). Requires writes + confirm.",
+    inputSchema: writeSchema(
+      {
+        name: { type: "string" },
+        description: { type: "string" },
+        flagBase64: { type: "string", description: "Optional PNG/JPEG as base64" },
+        flag: { type: "string" },
+      },
+      ["name", "description"],
+    ),
+    write: true,
+  },
+  {
+    name: "modify_coalition",
+    description:
+      "Update own coalition name / description / flag (leader). Requires writes + confirm.",
+    inputSchema: writeSchema(
+      {
+        name: { type: "string" },
+        description: { type: "string" },
+        flagBase64: { type: "string" },
+        flag: { type: "string" },
+      },
+      [],
+    ),
+    write: true,
+  },
+  {
+    name: "leave_coalition",
+    description: "Leave your current coalition. Requires writes + confirm.",
+    inputSchema: writeSchema({}, []),
+    write: true,
+  },
+  {
+    name: "disband_coalition",
+    description: "Disband your coalition (leader). Requires writes + confirm.",
+    inputSchema: writeSchema({}, []),
+    write: true,
+  },
+  {
+    name: "kick_coalition_member",
+    description: "Kick a member from your coalition (leader). Requires writes + confirm.",
+    inputSchema: writeSchema(
+      {
+        playerIdOrName: { type: ["string", "number"] },
+        playerId: { type: "number" },
+        name: { type: "string" },
+      },
+      [],
+    ),
+    write: true,
+  },
+  {
+    name: "promote_coalition_leader",
+    description:
+      "Transfer coalition leadership to another member (upgrade leader). Requires writes + confirm.",
+    inputSchema: writeSchema(
+      {
+        playerIdOrName: { type: ["string", "number"] },
+        playerId: { type: "number" },
+        name: { type: "string" },
+      },
+      [],
+    ),
+    write: true,
+  },
+  {
+    name: "invite_to_coalition",
+    description: "Invite a player to your coalition. Requires writes + confirm.",
+    inputSchema: writeSchema(
+      {
+        playerIdOrName: { type: ["string", "number"] },
+        playerId: { type: "number" },
+        name: { type: "string" },
+      },
+      [],
+    ),
+    write: true,
+  },
+  {
+    name: "accept_coalition_applicant",
+    description: "Accept a join applicant. Requires writes + confirm.",
+    inputSchema: writeSchema(
+      {
+        playerIdOrName: { type: ["string", "number"] },
+        playerId: { type: "number" },
+        name: { type: "string" },
+      },
+      [],
+    ),
+    write: true,
+  },
+  {
+    name: "decline_coalition_applicant",
+    description: "Decline a join applicant. Requires writes + confirm.",
+    inputSchema: writeSchema(
+      {
+        playerIdOrName: { type: ["string", "number"] },
+        playerId: { type: "number" },
+        name: { type: "string" },
+      },
+      [],
+    ),
+    write: true,
+  },
+  {
     name: "create_trade_offer",
     description:
-      "Create a player trade (offer/ask maps: resourceId→amount; 15=province; 17=relation)",
+      "Create a player trade (offer/ask maps: resourceIdâ†’amount; 15=province; 17=relation)",
     inputSchema: writeSchema(
       {
         playerIdOrName: { type: ["string", "number"] },
@@ -643,11 +810,31 @@ export const TOOLS: ToolDef[] = [
   {
     name: "get_players",
     description:
-      "Players with ranking and victory points only when a real getter exists. Fogged counts stay labeled unknown.",
+      "Players with rankingOrder, THIS-MAP combat kills/deaths/kd, and victory points when a real getter exists. Fogged province/army counts stay labeled. Not website account level, XP, or career win rate â€” use get_account_profile to probe those.",
     inputSchema: readSchema({
       playerIds: { type: "array" },
       names: { type: "array" },
     }),
+  },
+  {
+    name: "get_account_profile",
+    description:
+      "Probe Ultimate client + playerProfile for website account level / XP / career wins. Often empty in-map; use get_players for map combat K/D.",
+    inputSchema: readSchema({
+      probeOnly: { type: "boolean" },
+    }),
+  },
+  {
+    name: "probe_alliance_admin",
+    description:
+      "Read-only RE probe: current coalition shape + webpack Ult*Alliance/Coalition action modules (for wiring create/leave/disband/promote/edit).",
+    inputSchema: readSchema(),
+  },
+  {
+    name: "probe_alliance_action_deep",
+    description:
+      "Read-only: inspect UltInGameAllianceAction fields and UI coalition controller methods (enum/snippets).",
+    inputSchema: readSchema(),
   },
   {
     name: "get_military",
@@ -718,7 +905,7 @@ export function assertWriteAllowed(
   if (!tool.write) return;
   if (!writesEnabled()) {
     throw new Error(
-      `writes disabled — set S1914_MCP_WRITES=1 to allow ${tool.name}`,
+      `writes disabled â€” set S1914_MCP_WRITES=1 to allow ${tool.name}`,
     );
   }
   if (args.confirm !== true) {
